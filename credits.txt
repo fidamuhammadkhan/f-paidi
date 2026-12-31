@@ -7,3 +7,9 @@ https://heelalabs.github.io/
 https://creativecommons.org/licenses/by/4.0/
 
 Each linked resource remains subject to its publisher's terms.
+
+Pashto typography
+Noto Naskh Arabic, Copyright 2022 The Noto Project Authors.
+The Arabic subset is served locally under the SIL Open Font License 1.1.
+https://fontsource.org/fonts/noto-naskh-arabic
+License included in fonts/OFL.txt

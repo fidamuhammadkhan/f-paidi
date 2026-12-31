@@ -4,6 +4,7 @@ Object.assign(labels,siteWords);
 function update(language){
  const i=Math.max(0,langs.indexOf(language)),lang=langs[i];document.documentElement.lang=lang;document.documentElement.dir=i?'rtl':'ltr';$('lang').value=lang;
  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=labels[el.dataset.i][i]);
+ $('founderPhoto').alt=labels.person[i];
  document.title=labels.person[i]+' · '+labels.founderTag[i];
  document.querySelectorAll('header a[href^="index.html"]').forEach(el=>el.href='index.html?lang='+lang+el.hash);
  themeLabel(lang)

@@ -2,6 +2,7 @@
 Object.assign(labels,siteWords);
 const $=id=>document.getElementById(id), repo='https://github.com/fidamuhammadkhan/f-paidi';
 const langs=['en','ps','fa'], params=new URLSearchParams(location.search);
+const compact=window.matchMedia('(max-width:830px)');
 let lang=langs.includes(params.get('lang'))?params.get('lang'):'en';
 const t=k=>Object.hasOwn(labels,k)?labels[k][langs.indexOf(lang)]:k;
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -34,11 +35,15 @@ function updateLink(){
  for(const k of fields)if(filter[k])params.set(k,filter[k]);else params.delete(k);
  try{history.replaceState(null,'','?'+params+location.hash)}catch{}
 }
+function searchHint(){
+ $('query').placeholder=t(compact.matches?'refine':'hint');
+ $('query').title=t('hint');
+}
 function translate(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';$('lang').value=lang;
  document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=t(e.dataset.i));
  document.title='F-PAIDI • '+t('hero').replace('<br>',' ');
- $('query').placeholder=t('hint');$('query').ariaLabel=t('search');$('theme').ariaLabel=t('theme');$('close').ariaLabel=$('clear').ariaLabel=t('close');$('order').ariaLabel=t('order');
+ searchHint();$('query').ariaLabel=t('search');$('theme').ariaLabel=t('theme');$('close').ariaLabel=$('clear').ariaLabel=t('close');$('order').ariaLabel=t('order');
  $('download').title=$('json').title=t('export');$('bar').title=t('pick');$('theme').textContent=document.documentElement.classList.contains('night')?'☼':'☾';
  const groups=types.map(k=>[k,curated.filter(x=>x.type===k).length]);
  $('chart').innerHTML=groups.map(([k,n])=>'<div><span>'+t(k)+'</span><i style="width:'+100*n/Math.max(...groups.map(g=>g[1]))+'%"></i>'+n+'</div>').join('');
@@ -124,8 +129,15 @@ $('results').onchange=e=>{
  const r=rows[e.target.dataset.pick];if(!r)return;
  chosen=chosen.filter(x=>x.url!==r.url);if(e.target.checked&&chosen.length<3)chosen.push(r);render();
 };
+function fieldValue(r,k){return esc(t(r[k])||(k==='license'?t('terms'):'—'))}
 $('vs').onclick=()=>{
- $('matrix').innerHTML='<table><thead><tr><th>'+t('compare')+'</th>'+chosen.map(x=>'<th>'+external(x,x.title)+'</th>').join('')+'</tr></thead><tbody>'+['creator',...fields].map(k=>'<tr><th>'+t(k==='creator'?'publisher':k)+'</th>'+chosen.map(r=>'<td>'+esc(t(r[k])||t('terms'))+'</td>').join('')+'</tr>').join('')+'</tbody></table><p>'+t('notice')+'</p>';$('table').showModal();
+ const headings=chosen.map(r=>'<th scope="col">'+external(r,r.title)+'</th>').join('');
+ const body=['creator',...fields].map(k=>{
+  const cells=chosen.map(r=>'<td><bdi>'+fieldValue(r,k)+'</bdi></td>').join('');
+  return '<tr><th scope="row">'+t(k==='creator'?'publisher':k)+'</th>'+cells+'</tr>';
+ }).join('');
+ $('matrix').innerHTML='<table><thead><tr><th>'+t('compare')+'</th>'+headings+'</tr></thead><tbody>'+body+'</tbody></table><p>'+t('notice')+'</p>';
+ $('table').showModal();$('table').scrollTop=0;
 };
 $('close').onclick=()=>$('table').close();$('clear').onclick=()=>{chosen=[];render()};
 $('reset').onclick=reset;$('more').onclick=()=>{limit+=12;render()};$('order').onchange=render;$('query').oninput=()=>{limit=7;render()};
@@ -173,7 +185,7 @@ function showRecord(r){
  const title=r.title,link=r.doi?'https://doi.org/'+r.doi:r.url, citations=cite(r);
  $('facts').innerHTML='<h2 id="rtitle" dir="auto">'+esc(title)+'</h2><p dir="auto">'+esc(r.creator)+'</p>'+
  '<div class="links">'+external(r,t('source'))+(hf?external({url:r.url.replace(/\/$/,'')+'/tree/main'},t('files')):'')+(r.doi?external({url:link},'DOI'):'')+'</div>'+
- '<dl>'+fields.map(k=>'<div><dt>'+t(k)+'</dt><dd dir="auto">'+esc(t(r[k])||(k==='license'?t('terms'):'—'))+'</dd></div>').join('')+'</dl>'+
+ '<dl>'+fields.map(k=>'<div><dt>'+t(k)+'</dt><dd dir="auto">'+fieldValue(r,k)+'</dd></div>').join('')+'</dl>'+
  (r.notes?'<p>'+esc(r.notes[langs.indexOf(lang)])+'</p>':'')+'<small>'+t('notice')+'</small>'+
  (hf?'<p><button id="verifyMeta" class="lined">'+t('verify')+'</button></p><output id="metaOut"></output>':'')+
  '<hr><strong>'+t('details')+'</strong><p dir="auto">'+esc(r.creator+' ('+(r.year||'n.d.')+'). '+title+'. '+link)+'</p><small>'+t('draft')+'</small>'+
@@ -192,5 +204,9 @@ function showRecord(r){
  };
  $('record').showModal();$('record').scrollTop=0
 }
-if(typeof matchMedia!=='undefined'&&matchMedia('(max-width:830px)').matches)$('filterbox').open=false;
+$('filterbox').open=!compact.matches;
+compact.addEventListener?.('change',()=>{
+ $('filterbox').open=!compact.matches;
+ searchHint();
+});
 translate();

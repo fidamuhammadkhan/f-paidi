@@ -59,7 +59,7 @@
 <div class="rp-row"><i style="background:#66dcc7"></i><span id="rp-train"></span><b>28,080</b></div>
 <div class="rp-row"><i style="background:#ffd183"></i><span id="rp-dev"></span><b>1,125</b></div>
 <div class="rp-row"><i style="background:#cbb6ff"></i><span id="rp-test"></span><b>228</b></div>
-<hr><p id="rp-held"></p><small id="rp-note"></small>
+<hr><p id="rp-held"></p><small id="rp-note"></small><p><a href="#pashto-dictionary" style="color:inherit">پښتو قاموس · Dictionary · واژه‌نامه ↗</a></p>
 </article><article>
 <h3 id="rp-heading"></h3><label id="rp-prompt" for="rp-input"></label>
 <textarea rows="2" maxlength="2000" id="rp-input" dir="auto" lang="ps">زه پښتو لیکم.</textarea>
@@ -176,6 +176,86 @@ by('file').onclick=()=>{
 box.addEventListener('input',render);
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 render();
+})();
+</script>
+<section class="wrap" id="pashto-dictionary" aria-labelledby="pd-title">
+<style>
+#pashto-dictionary{scroll-margin-top:105px;margin-block:3rem}
+#pashto-dictionary .pd-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+#pd-query{box-sizing:border-box;min-width:0;flex:1 1 220px;font-size:1.08rem;padding:12px 16px}
+#pd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-block:16px}
+#pd-list article{min-width:0;padding:20px;border:1px solid #829aa750;border-radius:16px;background:linear-gradient(145deg,#249b8f0e,transparent)}
+#pd-list h3{font-size:1.65rem;margin:0 0 8px;line-height:1.6}
+#pd-list p{margin:10px 0;line-height:1.8}
+#pd-list small{font-size:.91rem}
+#pd-list .pd-ex{border-top:1px solid #829aa750;padding-top:12px;font-size:1.08rem}
+#pd-list button{margin-block-start:10px}
+#pd-nav{display:flex;justify-content:center;gap:12px;align-items:center}
+#pd-nav button:disabled{opacity:.45}
+</style>
+<span class="kicker">Pashto AI Lab · 60</span><h2 id="pd-title"></h2>
+<small id="pd-help"></small>
+<div class="pd-bar"><input type="search" dir="auto" id="pd-query" maxlength="80" autocomplete="off" aria-labelledby="pd-title" placeholder="کتابونه · book · کتاب"><button type="button" class="lined" id="pd-clear"></button></div>
+<div role="status" id="pd-status"></div><div id="pd-list"></div>
+<div id="pd-nav"><button type="button" class="lined" id="pd-prev"></button><bdi id="pd-page"></bdi><button type="button" class="lined" id="pd-next"></button></div>
+</section>
+<script>
+(()=>{
+const entries=[["کتاب", "book", "کتاب", "کتابونه", "زه هره ورځ کتاب لولم."], ["قلم", "pen", "قلم", "قلمونه", "زما قلم تور دی."], ["کلمه", "word", "واژه", "کلمې", "د دې کلمې مانا څه ده؟"], ["ژبه", "language", "زبان", "ژبې", "پښتو زما مورنۍ ژبه ده."], ["لیک", "letter", "نامه", "لیکونه", "ما خپل ملګري ته لیک ولیکه."], ["کیسه", "story", "داستان", "کیسې", "انا راته کیسه کوي."], ["پوښتنه", "question", "پرسش", "پوښتنې", "زه یوه پوښتنه لرم."], ["ځواب", "answer", "پاسخ", "ځوابونه", "ستا ځواب سم دی."], ["ښوونځی", "school", "مکتب", "ښوونځي", "زموږ ښوونځی نږدې دی."], ["پوهنتون", "university", "دانشگاه", "پوهنتونونه", "هغه په پوهنتون کې درس وايي."], ["ښوونکی", "teacher", "آموزگار", "ښوونکي", "ښوونکی درس تشریح کوي."], ["زده‌کوونکی", "student", "شاگرد", "زده‌کوونکي", "زده‌کوونکی کتاب لولي."], ["درس", "lesson", "درس", "درسونه", "نن مو نوی درس ولوست."], ["ټولګی", "class", "صنف", "ټولګي", "زموږ ټولګی لوی دی."], ["انځور", "picture", "تصویر", "انځورونه", "ماشوم د غره انځور جوړوي."], ["نوم", "name", "نام", "نومونه", "ستا نوم څه دی؟"], ["پلار", "father", "پدر", "پلرونه", "زما پلار ښوونکی دی."], ["مور", "mother", "مادر", "میندې", "مور مې په کور کې ده."], ["ورور", "brother", "برادر", "وروڼه", "زما ورور فوټبال کوي."], ["خور", "sister", "خواهر", "خویندې", "زما خور ډاکټره ده."], ["هلک", "boy", "پسر", "هلکان", "هلک په باغ کې لوبې کوي."], ["نجلۍ", "girl", "دختر", "نجونې", "نجلۍ پر تخته لیکل کوي."], ["ماشوم", "child", "کودک", "ماشومان", "ماشوم ویده دی."], ["ملګری", "friend", "دوست", "ملګري", "زما ملګری له کابله راغی."], ["لاس", "hand", "دست", "لاسونه", "خپل لاسونه په صابون ومینځئ."], ["سترګه", "eye", "چشم", "سترګې", "زما سترګه درد کوي."], ["غوږ", "ear", "گوش", "غوږونه", "هغه زما خبرې په غور اوري او غوږ نیسي."], ["پښه", "foot", "پا", "پښې", "زما پښه خوږېږي."], ["کور", "house", "خانه", "کورونه", "زموږ کور سپین دی."], ["کوټه", "room", "اتاق", "کوټې", "دا کوټه روښانه ده."], ["دروازه", "door", "دروازه", "دروازې", "دروازه خلاصه کړه."], ["کړکۍ", "window", "کلکین", "کړکۍ", "کړکۍ ته نږدې کېنه."], ["مېز", "table", "میز", "مېزونه", "کتاب پر مېز پروت دی."], ["څوکۍ", "chair", "چوکی", "څوکۍ", "دا څوکۍ تشه ده."], ["ښار", "city", "شهر", "ښارونه", "کابل لوی ښار دی."], ["کلی", "village", "قریه", "کلي", "زموږ کلی د غره په لمن کې دی."], ["لار", "path", "راه", "لارې", "دا لار بازار ته ځي."], ["پل", "bridge", "پل", "پلونه", "پر سیند نوی پل جوړ شوی دی."], ["موټر", "car", "موتر", "موټرونه", "موټر د کور مخې ته ولاړ دی."], ["بازار", "market", "بازار", "بازارونه", "زه بازار ته ځم."], ["غر", "mountain", "کوه", "غرونه", "د غره پر سر واوره ده."], ["سیند", "river", "دریا", "سیندونه", "سیند له کلي تېرېږي."], ["ونه", "tree", "درخت", "ونې", "په باغ کې یوه ونه ده."], ["ګل", "flower", "گل", "ګلونه", "دا ګل ښه بوی لري."], ["پاڼه", "leaf", "برگ", "پاڼې", "له ونې یوه پاڼه ولوېده."], ["باغ", "garden", "باغ", "باغونه", "زموږ په باغ کې د مڼو ونې دي."], ["مرغۍ", "bird", "پرنده", "مرغۍ", "مرغۍ په ونه کې ناسته ده."], ["کب", "fish", "ماهی", "کبان", "کب په اوبو کې لامبي."], ["اس", "horse", "اسب", "اسونه", "اس په پټي کې منډې وهي."], ["سپی", "dog", "سگ", "سپي", "سپي د کور ساتنه کوي."], ["ورځ", "day", "روز", "ورځې", "نن ښه ورځ ده."], ["شپه", "night", "شب", "شپې", "شپه ارامه وه."], ["کال", "year", "سال", "کلونه", "یو کال دولس میاشتې لري."], ["میاشت", "month", "ماه", "میاشتې", "دا د کال لومړۍ میاشت ده."], ["ساعت", "hour", "ساعت", "ساعتونه", "یو ساعت شپېته دقیقې لري."], ["دقیقه", "minute", "دقیقه", "دقیقې", "یوه دقیقه صبر وکړه."], ["مڼه", "apple", "سیب", "مڼې", "ما یوه مڼه وخوړه."], ["هګۍ", "egg", "تخم مرغ", "هګۍ", "هګۍ په لوښي کې ده."], ["پیاله", "cup", "پیاله", "پیالې", "یوه پیاله چای راکړه."], ["ډوډۍ", "bread", "نان", "ډوډۍ", "ډوډۍ تازه ده."]];
+const names={
+en:['Pashto dictionary','Pilot · Search a Pashto noun or plural, an English word or a Dari meaning. Each example shows one sense. Entries await independent review.','Clear','Previous','Next','Matches','Plural','No exact or partial match. Similar spellings','No match. Try a shorter word.','Try this word','Use example in tokenizer'],
+ps:['پښتو قاموس','ازمایښتي بڼه · پښتو نوم، جمع، انګلیسي کلمه یا دري مانا ولټوئ. هره بېلګه یوه مانا ښيي. خپلواکه کتنه لا پاتې ده.','پاکول','مخکینی','بل','پایلې','جمع','ورته املاوې','پایله ونه موندل شوه. لنډه کلمه وازمویئ.','دا کلمه وازمویئ','بېلګه په ټوکنونو ووېشئ'],
+fa:['واژه‌نامهٔ پشتو','نسخهٔ آزمایشی · اسم پشتو، شکل جمع، واژهٔ انگلیسی یا معنای دری را جستجو کنید. هر مثال یک معنا را نشان می‌دهد. بازبینی مستقل هنوز انجام نشده است.','پاک کردن','قبلی','بعدی','نتایج','جمع','املای مشابه','نتیجه‌ای پیدا نشد. واژهٔ کوتاه‌تری را امتحان کنید.','این واژه را امتحان کنید','آزمایش مثال در توکن‌ساز']};
+const fold=s=>s.normalize('NFC').trim().toLowerCase().replace(/[\u200c\u200d\s]+/gu,'');
+function distance(a,b){
+ let row=Array.from({length:b.length+1},(_,j)=>j);
+ for(let i=1;i<=a.length;i++){
+ const next=[i];
+ for(let j=1;j<=b.length;j++)next.push(Math.min(row[j]+1,next[j-1]+1,row[j-1]+Number(a[i-1]!==b[j-1])));
+ row=next;
+ }
+ return row[b.length];
+}
+function search(value){
+ const q=fold(value);
+ const hits=entries.map(e=>({e,rank:Math.min(...e.slice(0,4).map(f=>{let v=fold(f);return v===q?0:v.startsWith(q)?1:v.includes(q)?2:3}))})).filter(x=>x.rank<3).sort((a,b)=>a.rank-b.rank);
+ if(hits.length||q.length<3||q.length>20||!/^\p{Script=Arabic}+$/u.test(q))return {rows:hits.map(x=>x.e),guess:false};
+ const rows=entries.filter(e=>[e[0],e[3]].some(v=>distance(q,fold(v))===1)).slice(0,6);
+ return {rows,guess:rows.length>0};
+}
+const el=k=>document.getElementById('pd-'+k),input=el('query');
+let page=0;
+function draw(){
+ const l=names[document.documentElement.lang]||names.en;
+ ['title','help','clear','prev','next'].forEach((k,i)=>el(k).textContent=l[i]);
+ const {rows,guess}=search(input.value),total=Math.ceil(rows.length/6);
+ el('status').textContent=guess?l[7]:rows.length?l[5]+' · '+rows.length:l[8];
+ el('prev').disabled=page===0;el('next').disabled=page+1>=total;
+ el('page').textContent=total?(page+1)+' / '+total:'—';
+ el('list').replaceChildren();
+ for(const [word,en,fa,plural,example] of rows.slice(6*page,6*page+6)){
+ const card=document.createElement('article');
+ function part(tag,t,lang){
+ const node=document.createElement(tag);node.textContent=t;
+ if(lang){node.lang=lang;node.dir=lang==='en'?'ltr':'rtl'}
+ card.append(node);return node;
+ }
+ part('h3',word,'ps');
+ let meaning=part('p','');for(const [v,lang] of [[en,'en'],[fa,'fa']]){const b=document.createElement('bdi');b.lang=lang;b.textContent=v;if(meaning.childNodes.length)meaning.append(' · ');meaning.append(b)}
+ part('small',l[6]+' · '+plural);
+ part('p',example,'ps').className='pd-ex';
+ const btn=part('button',guess?l[9]:l[10]);btn.className='lined';btn.type='button';
+ btn.onclick=()=>{if(guess){input.value=word;reset();input.focus();return}
+ const target=document.getElementById('rp-input');target.value=example;target.dispatchEvent(new Event('input'));target.focus({preventScroll:true});document.getElementById('research-pilot').scrollIntoView()};
+ el('list').append(card);
+ }
+}
+function reset(){page=0;draw()}
+input.addEventListener('input',reset);
+el('clear').onclick=()=>{input.value='';reset();input.focus()};
+for(const [k,d] of [['prev',-1],['next',1]])el(k).onclick=()=>{page+=d;draw();document.getElementById('pashto-dictionary').scrollIntoView()};
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+draw();
 })();
 </script>
 <section id="learn" class="wrap duo"><div><h2 data-i="lesson"></h2><p data-i="tutorial"></p><small data-i="private"></small></div>

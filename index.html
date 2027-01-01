@@ -194,10 +194,26 @@ render();
 #pd-nav button:disabled{opacity:.45}
 </style>
 <span class="kicker">Pashto AI Lab · 60</span><h2 id="pd-title"></h2>
-<small id="pd-help"></small>
+<small id="pd-help"></small><p><a href="#pashto-spelling">د املا کتنه · Spelling checker · بررسی املا ↗</a></p>
 <div class="pd-bar"><input type="search" dir="auto" id="pd-query" maxlength="80" autocomplete="off" aria-labelledby="pd-title" placeholder="کتابونه · book · کتاب"><button type="button" class="lined" id="pd-clear"></button></div>
 <div role="status" id="pd-status"></div><div id="pd-list"></div>
 <div id="pd-nav"><button type="button" class="lined" id="pd-prev"></button><bdi id="pd-page"></bdi><button type="button" class="lined" id="pd-next"></button></div>
+</section>
+<section class="wrap duo" id="pashto-spelling" aria-labelledby="psp-title" style="scroll-margin-top:105px">
+<style>
+#pashto-spelling .pad{min-width:0}
+#psp-text{width:100%;box-sizing:border-box;font-size:1.15rem;line-height:1.9;padding:12px}
+#psp-findings{max-height:370px;overflow:auto;overflow-wrap:anywhere}
+#psp-findings article{padding:12px 0;border-top:1px solid #8196a64a}
+#psp-findings button{margin:4px;font-size:1rem}
+#psp-summary{display:block;margin:12px 0}
+#psp-preview{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0;max-height:200px;overflow:auto;font-size:1.12rem;line-height:1.8}
+#psp-preview mark{background:#ffe3a2;color:#312108;border-radius:4px;padding:2px}
+</style>
+<div><span class="kicker">Pashto AI Lab</span><h2 id="psp-title"></h2><p id="psp-help"></p><small id="psp-scope"></small><p><a href="#pashto-dictionary" id="psp-link"></a></p></div>
+<div class="pad"><textarea id="psp-text" dir="auto" lang="ps" rows="4" maxlength="4000" aria-labelledby="psp-title">زه کتتب لولم. زموږ په کور کې کتاوبنه شته.</textarea>
+<div class="flex"><button class="lined" id="psp-undo"></button><button class="lined" id="psp-reset"></button></div>
+<output id="psp-summary" aria-live="polite"></output><div id="psp-preview" lang="ps" dir="auto"></div><div id="psp-findings"></div></div>
 </section>
 <script>
 (()=>{
@@ -256,6 +272,66 @@ el('clear').onclick=()=>{input.value='';reset();input.focus()};
 for(const [k,d] of [['prev',-1],['next',1]])el(k).onclick=()=>{page+=d;draw();document.getElementById('pashto-dictionary').scrollIntoView()};
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 draw();
+const spellingUI={
+ en:['Pashto spelling checker','Select a suggestion to replace one occurrence. You can undo each change.','Pilot · Checks 60 nouns and their plurals in this browser. A highlight is a possible match, not a confirmed error. Other words and grammar are not assessed.','Browse the dictionary','Undo','Restore sample','Suggestions for','Ignored or unlisted','Keep','Word','Listed forms','No close matches. Check unfamiliar words manually.'],
+ ps:['د پښتو املا کتنه','د یوې کلمې د بدلولو لپاره وړاندیز وټاکئ. هر بدلون بېرته ګرځولی شئ.','دلته ۶۰ نومونه او د هغو جمعې کتل کېږي. نښه شوې کلمه ښايي سمه وي. نورې کلمې او ګرامر نه ارزول کېږي.','قاموس وګورئ','بېرته ګرځول','بېلګه راوړئ','وړاندیزونه','پرېښودل شوې یا ناپېژندلې','همداسې پرېږدئ','کلمه','په قاموس کې','ورته بڼې ونه موندل شوې. ناپېژندلې کلمې پخپله وګورئ.'],
+ fa:['بررسی املای پشتو','با انتخاب پیشنهاد، فقط همان مورد تغییر می‌کند. هر تغییر را می‌توانید برگردانید.','نسخهٔ آزمایشی با ۶۰ اسم و شکل جمع آن‌ها. واژهٔ مشخص‌شده ممکن است درست باشد. واژه‌های دیگر و دستور زبان ارزیابی نمی‌شوند.','دیدن واژه‌نامه','برگرداندن','بازگردانی نمونه','دارای پیشنهاد','نادیده یا ناشناخته','حفظ واژه','واژه','در واژه‌نامه','شکل مشابهی یافت نشد. واژه‌های ناآشنا را خودتان بررسی کنید.']
+};
+const spellWords=[...new Set(entries.flatMap(e=>[e[0],e[3]]))];
+const known=new Set(spellWords.map(fold));
+function closeForm(a,b){
+ if(Math.abs(a.length-b.length)>1)return false;
+ let i=0;
+ while(i<a.length&&a[i]===b[i])i++;
+ if(a.length!==b.length)return a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1);
+ return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+}
+function spellScan(text,skip){
+ const flags=[];let total=0,listed=0;
+ for(const m of text.matchAll(/[\p{L}\p{M}\u200c\u200d]+/gu)){
+ if(!/^\p{Script=Arabic}/u.test(m[0]))continue;
+ total++;
+ const k=fold(m[0]);
+ if(known.has(k)){listed++;continue}
+ if(['شته','نشته','زموږ','ستاسو','دوی','لري','کړی','هغه','همدا','خو','دلته','هلته','زما','تاسو','لپاره','کېږي','هغې','ده','یوه','سره','زده','وکړه','دغه','څنګه','ولې','ډېر','موږ'].includes(k)||skip.has(total)||k.length<3||k.length>16)continue;
+ const options=spellWords.filter(w=>closeForm(k,fold(w)));
+ if(options.length)flags.push({at:m.index,word:m[0],number:total,options});
+ }
+ return {flags,listed,other:total-listed-flags.length};
+}
+const spEl=k=>document.getElementById('psp-'+k),field=spEl('text'),sampleText=field.value,historyStack=[];
+let ignored=new Set();
+function remember(){historyStack.push([field.value,new Set(ignored)]);if(historyStack.length>100)historyStack.shift()}
+function spellPaint(){
+ const l=spellingUI[document.documentElement.lang]||spellingUI.en;
+ ['title','help','scope','link','undo','reset'].forEach((k,i)=>spEl(k).textContent=l[i]);
+ spEl('undo').disabled=!historyStack.length;
+ const text=field.value,{flags,listed,other}=spellScan(text,ignored),preview=spEl('preview'),findings=spEl('findings');
+ preview.replaceChildren();findings.replaceChildren();
+ spEl('summary').textContent=l[6]+' '+flags.length+' · '+l[10]+' '+listed+' · '+l[7]+' '+other;
+ let pos=0;
+ for(const f of flags){
+ const end=f.at+f.word.length;
+ const mark=document.createElement('mark');mark.textContent=f.word;
+ preview.append(text.slice(pos,f.at),mark);pos=end;
+ const row=document.createElement('article'),title=document.createElement('strong');
+ title.textContent=l[9]+' '+f.number+' · '+f.word;row.append(title,document.createElement('br'));
+ for(const word of [...f.options,null]){
+ const btn=document.createElement('button');btn.type='button';btn.className='lined';btn.textContent=word||l[8];
+ btn.onclick=()=>{if(field.value!==text)return;remember();if(word)field.value=text.slice(0,f.at)+word+text.slice(end);else ignored.add(f.number);spellPaint()};
+ row.append(btn);
+ }
+ findings.append(row);
+ }
+ if(flags.length)preview.append(text.slice(pos));
+ else if(text.trim())findings.textContent=l[11];
+}
+field.oninput=()=>{historyStack.length=0;ignored.clear();spellPaint()};
+spEl('undo').onclick=()=>{if(historyStack.length){[field.value,ignored]=historyStack.pop();spellPaint()}};
+spEl('reset').onclick=()=>{remember();field.value=sampleText;ignored.clear();spellPaint()};
+new MutationObserver(spellPaint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+spellPaint();
+
 })();
 </script>
 <section id="learn" class="wrap duo"><div><h2 data-i="lesson"></h2><p data-i="tutorial"></p><small data-i="private"></small></div>
@@ -266,7 +342,7 @@ draw();
 <div class="story"><div><h2 id="about-heading" data-i="aboutTitle"></h2><p data-i="who"></p>
 <h3 data-i="ourMission"></h3><p data-i="mission"></p><h3 data-i="ourVision"></h3><p data-i="vision"></p></div>
 <address id="contact"><span class="kicker" data-i="contact"></span><h3 data-i="person"></h3><p data-i="interest"></p>
-<a href="tel:+93773126238"><small data-i="phone"></small><bdi dir="ltr">+93 773 126 238</bdi></a>
+<a href="tel:+93701300130"><small data-i="phone"></small><bdi dir="ltr">+93 701 300 130</bdi></a>
 <a href="mailto:fidamohammad@bakhtar.edu.af"><small data-i="academic"></small><bdi dir="ltr">fidamohammad@bakhtar.edu.af</bdi></a>
 <a href="mailto:fidamuhammad120@gmail.com"><small data-i="personal"></small><bdi dir="ltr">fidamuhammad120@gmail.com</bdi></a>
 </address></div></section>

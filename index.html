@@ -29,6 +29,84 @@
 <dialog id="record" aria-labelledby="rtitle"><div class="between"><b data-i="details"></b><button id="dismiss">×</button></div><div id="facts"></div></dialog><dialog id="table" aria-labelledby="compare-title"><div class="between"><h3 id="compare-title" data-i="compare"></h3><button id="close">×</button></div><div id="matrix"></div></dialog>
 </section>
 <section id="lab"><div class="wrap"><span class="kicker" data-i="independent"></span><h2 data-i="research"></h2><div class="themes"><article><b>01</b><h3 data-i="theme1"></h3><p data-i="q1"></p><button data-task="text" data-i="view"></button></article><article><b>02</b><h3 data-i="theme2"></h3><p data-i="q2"></p><button data-task="speech" data-i="view"></button></article><article><b>03</b><h3 data-i="theme3"></h3><p data-i="q3"></p><button data-task="translation" data-i="view"></button></article></div></div></section>
+<section class="wrap" id="research-pilot" aria-labelledby="rp-title">
+<style>
+#research-pilot{scroll-margin-top:105px;margin-block:3rem}
+#research-pilot .rp-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
+#research-pilot article{min-width:0;border:1px solid #8196a64a;border-radius:20px;padding:clamp(18px,3vw,32px)}
+#research-pilot .rp-corpus{background:linear-gradient(135deg,#103842,#125452);color:#fff}
+#research-pilot .rp-corpus *{color:inherit}
+#research-pilot .rp-big{font-size:clamp(36px,4vw,54px);font-weight:700;letter-spacing:-1px;line-height:1.2}
+#research-pilot .rp-band{display:flex;overflow:hidden;border-radius:10px;height:12px;margin:20px 0;gap:2px}
+#research-pilot .rp-row{display:flex;align-items:center;gap:9px;padding:7px 0}
+#research-pilot .rp-row b{margin-inline-start:auto}
+#research-pilot i{width:10px;height:10px;border-radius:50%}
+#research-pilot .rp-numbers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+#research-pilot .rp-numbers div{background:#5d9d9e18;border-radius:10px;padding:10px}
+#research-pilot .rp-numbers b{display:block;font-size:1.4rem}
+#research-pilot textarea{width:100%;padding:12px;line-height:1.8;font-size:18px;box-sizing:border-box}
+#rp-ids{display:flex;flex-wrap:wrap;gap:4px;max-height:130px;overflow:auto;margin:10px 0}
+#rp-ids span{padding:4px 7px;border-radius:5px;background:#42999725;font:14px monospace}
+#rp-ids span:nth-child(even){background:#dca23929}
+#research-pilot small{display:block;line-height:1.7}
+@media(max-width:820px){#research-pilot .rp-grid{grid-template-columns:1fr}}
+</style>
+<span class="kicker">Pashto AI Lab · 01 / 2027</span>
+<h2 id="rp-title"></h2>
+<div class="rp-grid"><article class="rp-corpus">
+<div class="rp-big" dir="ltr">29,433</div><div id="rp-count"></div>
+<div class="rp-band" aria-hidden="true"><div style="flex:28080;background:#66dcc7"></div><div style="flex:1125;background:#ffd183"></div><div style="flex:228;background:#cbb6ff"></div></div>
+<div class="rp-row"><i style="background:#66dcc7"></i><span id="rp-train"></span><b>28,080</b></div>
+<div class="rp-row"><i style="background:#ffd183"></i><span id="rp-dev"></span><b>1,125</b></div>
+<div class="rp-row"><i style="background:#cbb6ff"></i><span id="rp-test"></span><b>228</b></div>
+<hr><p id="rp-held"></p><small id="rp-note"></small>
+</article><article>
+<h3 id="rp-heading"></h3><label id="rp-prompt" for="rp-input"></label>
+<textarea rows="2" maxlength="2000" id="rp-input" dir="auto" lang="ps">زه پښتو لیکم.</textarea>
+<div class="rp-numbers" aria-live="polite"><div><small id="rp-words"></small><b id="rp-w"></b></div><div><small id="rp-chars"></small><b id="rp-c"></b></div><div><small id="rp-bytes"></small><b id="rp-b"></b></div><div><small id="rp-tokens"></small><b id="rp-t"></b></div></div>
+<small id="rp-caption"></small><div id="rp-ids" dir="ltr" tabindex="0"></div>
+<small id="rp-privacy"></small>
+</article></div></section>
+<script>
+(()=>{
+const merges=[[32,216],[217,136],[216,167],[32,217],[217,135],[216,177],[217,134],[219,140],[217,138],[217,132],[256,175],[32,218],[256,167],[219,144],[216,170],[217,133],[258,262],[259,190],[216,175],[216,179],[267,169],[32,257],[218,169],[259,132],[268,257],[218,147],[256,179],[256,170],[273,260],[259,133],[216,174],[216,186],[216,168],[257,262],[275,270],[32,263],[259,135],[256,168],[258,261],[216,140],[259,134],[257,261],[217,129],[256,174],[218,171],[264,266],[267,134],[216,178],[258,265],[217,190],[257,265],[260,266],[283,261],[256,180],[298,287],[290,272],[310,272],[268,312],[216,180],[279,260],[257,258],[218,129],[277,261],[269,266],[261,260],[272,257],[219,141],[313,311],[256,178],[257,271],[276,264],[257,263],[267,133],[262,274],[265,258],[256,172],[256,177],[258,270],[218,154],[273,261],[277,258],[256,186],[271,262],[289,257],[291,269],[283,260],[280,266],[291,257],[46,266],[265,260],[216,172],[276,281],[292,271],[216,185],[218,150],[267,129],[282,263],[257,281],[263,262],[261,264],[265,257],[261,263],[336,278],[256,173],[32,219],[276,301],[269,274],[302,264],[262,300],[258,274],[282,257],[46,10],[257,290],[216,173],[258,275],[286,260],[256,185],[217,188],[282,320],[267,137],[217,130],[259,138],[258,271],[258,260],[258,288],[289,260],[258,263],[318,368],[268,271],[257,274],[358,338],[286,270],[259,188],[258,257],[278,281],[269,261],[216,181],[218,133],[272,274],[259,131],[299,305],[263,261],[287,260],[316,274],[177,219],[259,129],[263,257],[334,270],[328,371],[299,272],[302,301],[257,264],[337,261],[265,264],[267,171],[309,271],[218,134],[297,264],[306,257],[299,257],[260,277],[32,40],[219,176],[226,128],[296,325],[291,319],[263,303],[285,261],[276,269],[332,258],[281,322],[278,257],[271,264],[267,154],[263,258],[367,274],[279,327],[292,263],[259,130],[271,260],[294,260],[394,264],[268,275],[276,304],[270,260],[271,274],[274,269],[263,265],[284,266],[282,261],[293,265],[360,400],[325,270],[257,260],[383,260],[293,261],[277,257],[300,281],[278,264],[284,279],[295,266],[433,399],[302,269],[285,314],[260,280],[350,264],[285,286],[262,264],[263,321],[263,270],[331,353],[324,263],[396,265],[272,264],[262,257],[218,152],[359,278],[283,257],[268,364],[261,287],[268,265],[472,448],[278,260],[276,265],[292,329],[279,305],[271,272],[350,274],[218,175],[296,260],[263,317],[217,131],[411,304],[281,264],[296,297],[265,263],[216,183],[270,261],[218,137],[419,157],[292,398],[315,279],[265,269],[297,260],[308,393],[380,265],[271,257],[276,319],[369,441],[292,346],[262,322],[295,415],[263,274],[328,257],[261,333],[277,281]];
+function encodePilot(text){
+ let ids=Array.from(new TextEncoder().encode(text));
+ merges.forEach(([a,b],rank)=>{
+ const next=[];
+ for(let j=0;j<ids.length;j++){
+ if(ids[j]===a&&ids[j+1]===b){next.push(rank+256);j++}
+ else next.push(ids[j]);
+ }
+ ids=next;
+ });
+ return ids;
+}
+const strings={
+en:['Corpus & tokenizer lab','Whitespace words across 253 paragraphs','Training · Afghanistan','Validation · Silk Road','Test · Poetry','7,937 additional words await review and are excluded from the total.','Pilot snapshot of three Pashto Wikipedia articles. Only the training partition was used to learn the merge rules.','Byte BPE · 512 tokens','Type or paste up to 2,000 characters','Words','Unicode code points','UTF-8 bytes','BPE tokens','Token IDs in reading order','Text stays in this browser. Each token represents one or more bytes and may cover only part of a letter.'],
+ps:['د متني زېرمې او ټوکنونو ازموینه','په ۲۵۳ فقرو کې د تشو له مخې شمېرل شوې کلمې','روزنه · افغانستان','ارزونه · ورېښمو لار','ازموینه · شعر','۷٬۹۳۷ نورې کلمې د کتنې په تمه دي او په ټول شمېر کې نه دي شاملې.','د پښتو ويکيپېډيا درې لیکنې. د بایټونو د یوځای کولو اصول یوازې د روزنې له برخې زده شوي دي.','د بایټونو پر بنسټ ۵۱۲ ټوکنونه','تر ۲۰۰۰ تورو پورې متن ولیکئ','کلمې','یونیکوډ کوډ ټکي','د UTF-8 بایټونه','د BPE ټوکنونه','د ټوکنونو شمېرې په ترتیب سره','متن په همدې براوزر کې پاتې کېږي. یو ټوکن یو یا څو بایټونه لري او کېدای شي د یوه توري یوازې یوه برخه وي.'],
+fa:['آزمایشگاه پیکره و توکن‌ها','واژه‌های جداشده با فاصله در ۲۵۳ بند','آموزش · افغانستان','اعتبارسنجی · راه ابریشم','آزمون · شعر','۷٬۹۳۷ واژهٔ دیگر در انتظار بررسی است و در مجموع حساب نشده است.','سه مقاله از ویکی‌پدیای پشتو. قواعد ادغام بایت‌ها تنها از بخش آموزش آموخته شده‌اند.','توکن‌ساز بایتی با ۵۱۲ توکن','تا ۲۰۰۰ نویسه وارد کنید','واژه‌ها','نقاط کد یونیکد','بایت‌های UTF-8','توکن‌های BPE','شناسه‌های توکن به ترتیب خواندن','متن در همین مرورگر می‌ماند. هر توکن یک یا چند بایت دارد و می‌تواند تنها بخشی از یک حرف باشد.']};
+const el=k=>document.getElementById('rp-'+k);
+function translate(){
+ const labels=strings[document.documentElement.lang]||strings.en;
+ 'title count train dev test held note heading prompt words chars bytes tokens caption privacy'.split(' ').forEach((k,i)=>el(k).textContent=labels[i]);
+}
+function update(){
+ const t=el('input').value,ids=encodePilot(t);
+ el('w').textContent=(t.match(/\S+/gu)||[]).length;
+ el('c').textContent=Array.from(t).length;
+ el('b').textContent=new TextEncoder().encode(t).length;
+ el('t').textContent=ids.length;
+ const frag=document.createDocumentFragment();
+ for(const n of ids){const tag=document.createElement('span');tag.textContent=n;frag.append(tag)}
+ el('ids').replaceChildren(frag);
+}
+let timer;
+el('input').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(update,100)});
+new MutationObserver(translate).observe(document.documentElement,{attributeFilter:['lang'],attributes:true});
+translate();update();
+})();
+</script>
 <section class="wrap duo" id="bench"><div><span class="kicker" data-i="nlp"></span><h2 data-i="benchTitle"></h2><p data-i="benchText"></p><small data-i="private"></small></div><div class="pad"><textarea dir="auto" id="sample" rows="4" maxlength="50000" lang="ps">پښتو زموږ ژبه ده. پښتو زده کړو.</textarea><output id="metrics"></output><div id="freq"></div><button id="clean" class="lined" data-i="clean"></button></div></section><section class="wrap duo" id="pashto-review">
 <div><span class="kicker">Pashto AI Lab</span><h2 id="pr-title"></h2><p id="pr-note"></p><small id="pr-safe"></small></div>
 <div class="pad"><label for="pr-input" id="pr-label"></label>

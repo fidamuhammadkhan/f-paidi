@@ -29,7 +29,78 @@
 <dialog id="record" aria-labelledby="rtitle"><div class="between"><b data-i="details"></b><button id="dismiss">×</button></div><div id="facts"></div></dialog><dialog id="table" aria-labelledby="compare-title"><div class="between"><h3 id="compare-title" data-i="compare"></h3><button id="close">×</button></div><div id="matrix"></div></dialog>
 </section>
 <section id="lab"><div class="wrap"><span class="kicker" data-i="independent"></span><h2 data-i="research"></h2><div class="themes"><article><b>01</b><h3 data-i="theme1"></h3><p data-i="q1"></p><button data-task="text" data-i="view"></button></article><article><b>02</b><h3 data-i="theme2"></h3><p data-i="q2"></p><button data-task="speech" data-i="view"></button></article><article><b>03</b><h3 data-i="theme3"></h3><p data-i="q3"></p><button data-task="translation" data-i="view"></button></article></div></div></section>
-<section class="wrap duo" id="bench"><div><span class="kicker" data-i="nlp"></span><h2 data-i="benchTitle"></h2><p data-i="benchText"></p><small data-i="private"></small></div><div class="pad"><textarea dir="auto" id="sample" rows="4" maxlength="50000" lang="ps">پښتو زموږ ژبه ده. پښتو زده کړو.</textarea><output id="metrics"></output><div id="freq"></div><button id="clean" class="lined" data-i="clean"></button></div></section><section id="learn" class="wrap duo"><div><h2 data-i="lesson"></h2><p data-i="tutorial"></p><small data-i="private"></small></div>
+<section class="wrap duo" id="bench"><div><span class="kicker" data-i="nlp"></span><h2 data-i="benchTitle"></h2><p data-i="benchText"></p><small data-i="private"></small></div><div class="pad"><textarea dir="auto" id="sample" rows="4" maxlength="50000" lang="ps">پښتو زموږ ژبه ده. پښتو زده کړو.</textarea><output id="metrics"></output><div id="freq"></div><button id="clean" class="lined" data-i="clean"></button></div></section><section class="wrap duo" id="pashto-review">
+<div><span class="kicker">Pashto AI Lab</span><h2 id="pr-title"></h2><p id="pr-note"></p><small id="pr-safe"></small></div>
+<div class="pad"><label for="pr-input" id="pr-label"></label>
+<textarea id="pr-input" lang="ps" dir="auto" maxlength="50000" rows="5">زموږ په کور کې کتابونه شته.
+زموږ په کور کې کتابونه شته.
+کتاب او كتاب دواړه ولولئ.</textarea>
+<div class="flex"><button class="lined" id="pr-use"></button><button class="lined" id="pr-file"></button></div>
+<output id="pr-summary" aria-live="polite"></output><div id="pr-results"></div>
+</div></section>
+<style>
+#pashto-review{scroll-margin-top:100px;min-width:0}#pashto-review .pad{min-width:0}
+#pr-input{width:100%;font-size:1.08rem;line-height:1.9;margin:.6rem 0}
+#pr-summary{display:block;margin:1rem 0;font-weight:600}
+#pr-results{max-height:20rem;overflow:auto;overflow-wrap:anywhere}
+#pr-results div{padding:.6rem 0;border-top:1px solid #83999155}
+#pr-results bdi{font-size:1.1rem}
+</style>
+<script>
+(()=>{
+const by=k=>document.getElementById('pr-'+k),box=by('input');
+const labels={
+en:['Pashto passage review','Enter one paragraph per line. Compare repeated passages, spelling variants and possible base forms. Suggestions are for review only.','Processing stays in this browser. The report includes matched words. Check it before sharing.','Pashto text','Use text above','Save JSON','Lines','Repeated','Variant groups','Word forms','Same as line','No matches in this sample','Line'],
+ps:['د پښتو متن کتنه','هره فقره په جلا کرښه کې ولیکئ. تکراري فقرې، بېلابېلې املاوې او د کلمو احتمالي بنسټیزې بڼې وګورئ. وړاندیزونه پخپله وارزوئ.','متن یوازې دلته پروسس کېږي. راپور موندل شوې کلمې لري. له شریکولو مخکې یې وګورئ.','پښتو متن','پورته متن راوړئ','راپور خوندي کړئ','کرښې','تکرار','د املا ډلې','د کلمو بڼې','ورته کرښه','ورته بڼې ونه موندل شوې','کرښه'],
+fa:['بررسی متن پشتو','هر بند را در یک سطر بنویسید. بندهای تکراری، تفاوت‌های املایی و شکل‌های احتمالی واژه‌ها را بررسی کنید. پیشنهادها نیاز به بازبینی دارند.','پردازش در مرورگر شما انجام می‌شود. گزارش واژه‌های یافت‌شده را دارد. آن را پیش از اشتراک بررسی کنید.','متن پشتو','استفاده از متن بالا','ذخیرهٔ گزارش','سطرها','تکراری','گروه‌های املایی','شکل‌های واژه','یکسان با سطر','موردی یافت نشد','سطر']};
+const forms=new Map(Object.entries({'کتابونه':'کتاب','کورونه':'کور','کلمې':'کلمه','ژبې':'ژبه','زده‌کوونکي':'زده‌کوونکی','ښارونه':'ښار','کلیو':'کلی','هلکان':'هلک','نجونې':'نجلۍ','غرونه':'غر','لاسونه':'لاس','نومونه':'نوم','ورځې':'ورځ','ښوونځي':'ښوونځی','لارې':'لار','ګلونه':'ګل'}));
+function analyse(t){
+ const seen=new Map(),groups=new Map(),words=new Map(),duplicates=[];
+ let lines=0;
+ t.split(/\r\n?|\n/).forEach((raw,i)=>{
+ const line=raw.normalize('NFC').trim().replace(/\s+/gu,' ');
+ if(!line)return;
+ lines++;
+ if(seen.has(line))duplicates.push({line:i+1,first:seen.get(line)});else seen.set(line,i+1);
+ for(const w of line.match(/[\p{L}\p{M}\u200c\u200d]+/gu)||[]){
+ const key=w.replaceAll('ك','ک').replaceAll('ي','ی');
+ if(!groups.has(key))groups.set(key,new Set());
+ groups.get(key).add(w);
+ words.set(w,(words.get(w)||0)+1);
+ }
+ });
+ const variants=Array.from(groups.values()).filter(g=>g.size>1).map(g=>Array.from(g,w=>({word:w,count:words.get(w)})));
+ const candidates=Array.from(words).filter(([w])=>forms.has(w)).map(([word,count])=>({word,count,possibleBase:forms.get(word)}));
+ return {lines,duplicates,variants,candidates};
+}
+function render(){
+ const l=labels[document.documentElement.lang]||labels.en;
+ ['title','note','safe','label','use','file'].forEach((k,i)=>by(k).textContent=l[i]);
+ const r=analyse(box.value),list=by('results');
+ list.replaceChildren();
+ by('summary').textContent=[r.lines,r.duplicates.length,r.variants.length,r.candidates.length].map((v,i)=>l[i+6]+' '+v).join(' · ');
+ function row(label,txt){
+ const d=document.createElement('div'),b=document.createElement('bdi');
+ b.textContent=txt;d.append(label+'  ',b);list.append(d);
+ }
+ r.duplicates.slice(0,50).forEach(x=>row(l[12]+' '+x.line+' · '+l[10],String(x.first)));
+ r.variants.slice(0,50).forEach(g=>row(l[8],g.map(x=>x.word+' × '+x.count).join(' / ')));
+ r.candidates.forEach(x=>row(l[9],x.word+' × '+x.count+' ← '+x.possibleBase));
+ if(!list.children.length)row(l[11],'');
+ by('file').disabled=!r.lines;
+}
+by('use').onclick=()=>{box.value=document.getElementById('sample').value;render()};
+by('file').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(analyse(box.value),null,2)],{type:'application/json'}));
+ link.download='pashto-review.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+box.addEventListener('input',render);
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+render();
+})();
+</script>
+<section id="learn" class="wrap duo"><div><h2 data-i="lesson"></h2><p data-i="tutorial"></p><small data-i="private"></small></div>
 <div class="pad"><label>A <input id="one" dir="auto" maxlength="40" value="کابل"></label><code id="a"></code>
 <label>B <input id="two" dir="auto" maxlength="40" value="كابل"></label><code id="b"></code>
 <label><input type="checkbox" id="norm"> <span data-i="norm"></span></label><output id="answer" role="status"></output></div></section>

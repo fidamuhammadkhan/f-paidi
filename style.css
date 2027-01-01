@@ -371,3 +371,102 @@ html[lang=ps] #top .hero .tagline{font-size:20px;line-height:1.8}
   html[lang=ps] #top .hero .tagline{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){.row{transition:none}}
+
+/* Research portal composition: no oversized brand block. */
+.local{display:none}
+html:lang(en) .local:lang(en),html:lang(ps) .local:lang(ps),html:lang(fa) .local:lang(fa){display:inline}
+#top .portal-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.9fr);align-items:center;gap:clamp(36px,5vw,78px);padding:54px 0 50px;min-height:0}
+#top .portal-hero:after{display:none}
+#top .portal-hero h1{max-width:none;font-size:clamp(38px,4.4vw,62px);line-height:1.1;letter-spacing:-.052em;margin:14px 0 18px}
+#top .portal-lead{font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:var(--fg);max-width:52ch;margin:0 0 10px}
+#top .portal-hero .tagline{max-width:100%;font-size:14px;color:var(--muted);margin:0 0 23px;text-wrap:pretty}
+#top .portal-hero #find{max-width:100%;box-shadow:none}
+#top .portal-hero .quick{max-width:100%;margin-top:15px}
+#top .portal-hub{border:1px solid var(--line);background:var(--panel);padding:24px;border-radius:16px;box-shadow:var(--lift);min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.portal-hub h2{font-size:clamp(21px,2vw,27px);letter-spacing:-.028em;margin:0}
+.portal-links{display:grid;gap:1px}
+#top .portal-link{display:grid;grid-template-columns:41px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--fg)}
+#top .portal-link:hover{color:var(--accent)}
+.portal-glyph{width:41px;height:41px;border:1px solid var(--line);display:grid;place-items:center;background:var(--soft);color:var(--accent);border-radius:9px;font-size:23px;line-height:1}
+.portal-link-text{min-width:0;display:grid;gap:3px}
+.portal-link-text strong{font-size:16px;font-weight:700;line-height:1.45}
+.portal-link-text small{font-size:13px;line-height:1.5}
+.portal-arrow{color:var(--accent);font-size:20px}
+.portal-platforms{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;font-weight:650}
+#top .portal-platforms a{color:var(--accent)}
+#top .portal-platforms a:hover{color:var(--fg)}
+.portal-tools{padding:30px 0 38px;border-bottom:1px solid var(--line)}
+.tools-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:15px}
+.tools-heading h2{font-size:25px;letter-spacing:-.03em}
+.tools-more{font-size:14px;font-weight:650}
+.tool-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tool-directory a{position:relative;min-width:0;display:grid;gap:5px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:11px;padding:18px 39px 18px 16px;transition:border-color .15s,background .15s}
+.tool-directory a:hover{border-color:var(--accent);background:var(--soft)}
+.tool-directory a strong{font-weight:700;font-size:16px;line-height:1.4}
+.tool-directory a small{font-size:13px;line-height:1.5}
+.tool-directory a>span[aria-hidden]{position:absolute;inset-inline-end:15px;top:18px;color:var(--accent);font-size:20px}
+html[dir=rtl] .tool-directory a{padding:18px 16px 18px 39px}
+.catalog-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.catalog-heading #summary{margin:0;font-size:14px}
+#catalog{padding-top:35px}
+#catalog .grid{gap:20px}
+#catalog aside{box-shadow:none}
+#catalog .row{border-radius:10px}
+#catalog .row .icons{align-self:start}
+#lab{padding:48px 0}
+#lab h2{margin:0 0 24px}
+#lab .themes article{min-height:185px}
+#research-pilot .rp-grid article,#pashto-review .pad,#pashto-spelling .pad,#bench .pad{box-shadow:none}
+#top .founder-profile{display:grid;grid-template-columns:clamp(190px,23vw,290px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:46px 0}
+#top .founder-profile .founder-photo{position:relative;width:100%;aspect-ratio:4/5;border-radius:9px;overflow:hidden;border:0;outline:0;box-shadow:0 8px 24px #1423331c;margin:0;background:var(--panel);display:block}
+#top .founder-profile .founder-photo img{display:block;position:static;width:100%;height:100%;object-fit:cover;object-position:center 42%;border-radius:0}
+#top .founder-profile h1{font-size:clamp(37px,4.5vw,66px);max-width:17ch;margin:13px 0 16px;line-height:1.13;letter-spacing:-.05em}
+#top .founder-profile p{font-size:clamp(17px,1.7vw,21px);max-width:58ch}
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+#top .profile-primary,#top .profile-secondary{padding:10px 16px;border-radius:7px;font-size:14px;font-weight:650;border:1px solid var(--accent)}
+#top .profile-primary{color:var(--panel);background:var(--accent)}
+#top .profile-secondary{color:var(--accent);background:var(--panel)}
+#top .profile-primary:hover,#top .profile-secondary:hover{opacity:.85}
+.profile-platforms{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px;padding-top:17px;border-top:1px solid var(--line);max-width:560px}
+#top .profile-platforms a{font-size:14px;color:var(--accent);font-weight:650}
+.bio{grid-template-columns:minmax(0,1.8fr) minmax(270px,.9fr);gap:5%;padding-block:40px}
+.bio>div:first-child{min-width:0}
+.bio .profiles{box-shadow:none;border-radius:11px}
+.bio h2{font-size:clamp(25px,2.5vw,35px)}
+.bio section{scroll-margin-top:25px}
+html[dir=rtl] #top :is(.portal-hero,.founder-profile) h1{letter-spacing:0;line-height:1.45}
+html[lang=ps] :is(.portal-link-text strong,.tool-directory a strong){font-family:var(--pashto);font-size:18px}
+html[lang=ps] :is(.portal-link-text small,.tool-directory a small){font-family:var(--pashto);font-size:15px;line-height:1.6}
+@media(max-width:900px){
+ #top .portal-hero{grid-template-columns:1fr;gap:24px;padding:36px 0}
+ #top .portal-hub{padding:20px}
+ .tool-directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bio{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:640px){
+ #top .portal-hero{padding:28px 0 24px;gap:20px}
+ #top .portal-hero h1{font-size:clamp(35px,8.5vw,47px);margin:12px 0 15px}
+ #top .portal-lead{font-size:16px}
+ #top .portal-hero .tagline{font-size:13px}
+ #top .portal-hub{padding:15px;border-radius:12px;gap:8px}
+ .portal-hub h2{font-size:22px}
+ #top .portal-link{padding:11px 0;grid-template-columns:35px minmax(0,1fr) 16px;gap:9px}
+ .portal-glyph{height:35px;width:35px;font-size:18px}
+ .portal-link-text strong{font-size:15px}
+ .portal-link-text small{font-size:12px}
+ .portal-tools{padding:24px 0 30px}
+ .tool-directory{gap:8px}
+ .tool-directory a{padding:12px 26px 12px 12px}
+ .tool-directory a>span[aria-hidden]{inset-inline-end:9px;top:12px;font-size:16px}
+ .tool-directory a strong{font-size:14px}
+ .tool-directory a small{font-size:12px}
+ html[dir=rtl] .tool-directory a{padding:12px 12px 12px 26px}
+ #top .founder-profile{grid-template-columns:1fr;gap:22px;padding:26px 0 32px;text-align:start}
+ #top .founder-profile .founder-photo{width:clamp(145px,48vw,205px);margin:0}
+ #top .founder-profile h1{font-size:36px}
+ #top .founder-profile p{text-align:start;text-align-last:start}
+ #top .founder-profile .kicker{justify-content:start}
+ #top .founder-profile .kicker:after{display:none}
+ .profile-actions{margin-top:17px}
+ .profile-platforms{margin-top:17px}
+}

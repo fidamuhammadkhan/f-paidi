@@ -470,3 +470,53 @@ html[lang=ps] :is(.portal-link-text small,.tool-directory a small){font-family:v
  .profile-actions{margin-top:17px}
  .profile-platforms{margin-top:17px}
 }
+
+/* Theme consistency: research, corpus and contact use the shared palette. */
+#lab,html.night #lab{
+  background:var(--bg);
+  color:var(--fg);
+  border-block:1px solid var(--line);
+}
+#lab .kicker,#lab .themes button{color:var(--accent)}
+#lab h2,#lab .themes h3{color:var(--fg)}
+#lab .themes article{
+  background:var(--panel);
+  border:1px solid var(--line);
+  box-shadow:none;
+}
+#lab .themes p{color:var(--muted)}
+#lab .themes button{
+  background:var(--panel);
+  border-color:var(--line);
+}
+#lab .themes button:hover{
+  background:var(--soft);
+  border-color:var(--accent);
+  filter:none;
+}
+#research-pilot .rp-grid .rp-corpus{
+  background:var(--panel);
+  color:var(--fg);
+  border:1px solid var(--line);
+}
+#research-pilot .rp-corpus .rp-big{color:var(--accent)}
+#research-pilot .rp-grid .rp-corpus small{color:var(--muted)}
+#research-pilot .rp-corpus hr{border:0;border-top:1px solid var(--line)}
+#research-pilot .rp-corpus a{color:var(--accent)!important}
+#research-pilot .rp-band{background:var(--soft)}
+#research-pilot .rp-band div:nth-child(1),#research-pilot .rp-band + .rp-row i{background:var(--accent)!important}
+#research-pilot .rp-band div:nth-child(2),#research-pilot .rp-band + .rp-row + .rp-row i{background:#b78135!important}
+#research-pilot .rp-band div:nth-child(3),#research-pilot .rp-band + .rp-row + .rp-row + .rp-row i{background:#7467a9!important}
+html.night #research-pilot .rp-band div:nth-child(2),html.night #research-pilot .rp-band + .rp-row + .rp-row i{background:#efbd67!important}
+html.night #research-pilot .rp-band div:nth-child(3),html.night #research-pilot .rp-band + .rp-row + .rp-row + .rp-row i{background:#b6a6e2!important}
+#contact{
+  background:var(--panel);
+  color:var(--fg);
+  border:1px solid var(--line);
+  box-shadow:var(--lift);
+}
+#contact .kicker,#contact a{color:var(--accent)}
+#contact h3{color:var(--fg)}
+#contact p,#contact small{color:var(--muted)}
+#contact a{border-top-color:var(--line)}
+#contact a:hover{color:var(--fg);filter:none}

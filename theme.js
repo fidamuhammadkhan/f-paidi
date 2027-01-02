@@ -1,16 +1,88 @@
 'use strict';
-const requestedLanguage=new URLSearchParams(location.search).get('lang');
-if(['ps','fa'].includes(requestedLanguage)){document.documentElement.lang=requestedLanguage;document.documentElement.dir='rtl'}
-Object.assign(document.documentElement.dataset,{site:'f-paidi'});
-const siteWords={"founder":["Founder","بنسټګر","بنیان‌گذار"],"founderTag":["Founder of F-PAIDI","د F-PAIDI بنسټګر","بنیان‌گذار F-PAIDI"],"roleLine":["AI researcher, computer science lecturer and research supervisor in Kabul, Afghanistan.","د افغانستان په کابل کې د مصنوعي ځیرکتیا څېړونکی، د کمپیوټر ساینس استاد او د څېړنو لارښود.","پژوهشگر هوش مصنوعی، استاد علوم کمپیوتر و راهنمای پژوهش در کابل، افغانستان."],"storyTitle":["Why I started F-PAIDI","ولې مې F-PAIDI پیل کړ؟","چرا F-PAIDI را آغاز کردم؟"],"storyText":["I am a native Pashto speaker. When a student asks a question in Pashto, they may use an English technical term or spell a word differently from the textbook. I want to understand when these small differences change the answer an AI system gives.","پښتو زما مورنۍ ژبه ده. کله چې یو محصل په پښتو پوښتنه کوي، ښايي یوه انګلیسي تخنیکي اصطلاح وکاروي یا یوه کلمه د درسي کتاب له املا سره توپیر ولري. غواړم پوه شم چې دا واړه توپیرونه کله د مصنوعي ځیرکتیا د سیستم ځواب بدلوي.","پشتو زبان مادری من است. دانشجویی که به پشتو پرسش می‌کند شاید اصطلاحی فنی را به انگلیسی به کار ببرد یا واژه‌ای را با املایی متفاوت از کتاب درسی بنویسد. می‌خواهم بدانم این تفاوت‌های کوچک چه زمانی پاسخ یک سیستم هوش مصنوعی را تغییر می‌دهند."],"storyText2":["I started the F-PAIDI initiative to give students and researchers a shared place to find Pashto and Dari datasets, compare models and follow the research behind them. My goal is to make it easier to test language tools with real questions from Afghan classrooms.","د F-PAIDI نوښت مې د دې لپاره پیل کړ چې محصلین او څېړونکي په یوه ګډ ځای کې د پښتو او دري ډیټاسېټونه ومومي، ماډلونه پرتله کړي او اړوندې څېړنې ولولي. موخه مې دا ده چې د افغانستان د ټولګیو په رښتینو پوښتنو د ژبنیو وسیلو ازمېښت اسانه شي.","ابتکار F-PAIDI را آغاز کردم تا دانشجویان و پژوهشگران در یک جا مجموعه‌داده‌های پشتو و دری را بیابند، مدل‌ها را مقایسه کنند و پژوهش‌های مرتبط را بخوانند. هدفم آسان‌تر ساختن آزمایش ابزارهای زبانی با پرسش‌های واقعی صنف‌های افغانستان است."],"profiles":["Research profiles & labs","څېړنیزې پېژندپاڼې او لابراتوارونه","نمایه‌ها و آزمایشگاه‌های پژوهشی"],"work":["Research and teaching","څېړنه او تدریس","پژوهش و تدریس"],"teaching":["At Bakhtar University, I teach machine learning, data mining and research methods. I supervise graduate research on topics including the use of Pashto, Dari and English in AI-assisted programming education.","په باختر پوهنتون کې ماشین زده کړه، د معلوماتو کان‌کېندنه او د څېړنې میتودونه تدریسوم. د ماسټرۍ د محصلینو د هغو څېړنو لارښوونه هم کوم چې د مصنوعي ځیرکتیا په مرسته د پروګرام لیکنې په زده کړه کې د پښتو، دري او انګلیسي ژبو کارول څېړي.","در دانشگاه باختر یادگیری ماشین، داده‌کاوی و روش تحقیق تدریس می‌کنم. از جمله موضوعاتی که در دورهٔ ماستری راهنمایی می‌کنم، کاربرد پشتو، دری و انگلیسی در یادگیری برنامه‌نویسی با کمک هوش مصنوعی است."],"labText":["I lead the Pashto Language AI Lab on ResearchGate. My research interests include dialect variation, emotion recognition with transformers and multilingual question answering. I have also helped recruit speakers for a Pashto dialect study.","په ریسرچ‌ګېټ کې د پښتو ژبې د مصنوعي ځیرکتیا د لابراتوار مشري کوم. زما څېړنیزې لېوالتیاوې د لهجو توپیرونه، د ټرانسفارمرونو په مرسته د احساساتو پېژندنه او په څو ژبو پوښتنې او ځوابونه دي. د پښتو لهجو د یوې څېړنې لپاره مې د ویونکو په موندلو کې هم مرسته کړې ده.","در ریسرچ‌گیت رهبری آزمایشگاه هوش مصنوعی زبان پشتو را بر عهده دارم. به تفاوت‌های گویشی، تشخیص احساسات با ترنسفورمرها و پاسخ‌گویی چندزبانه به پرسش‌ها علاقه دارم. در جذب گویشوران برای یک پژوهش دربارهٔ گویش‌های پشتو نیز همکاری کرده‌ام."],"dataWork":["In my professional work at the Afghanistan Telecom Regulatory Authority (ATRA), I lead a data department focused on telecom data quality and reconciliation.","د افغانستان د مخابراتي خدمتونو د تنظیم ادارې (اترا) کې د معلوماتو د یوې څانګې مشري کوم چې د مخابراتي معلوماتو پر کیفیت او د بېلابېلو سرچینو پر پرتله کولو کار کوي.","در ادارهٔ تنظیم خدمات مخابراتی افغانستان (اترا)، مدیریت بخش داده‌ها را بر عهده دارم و بر کیفیت و تطبیق داده‌های مخابراتی از منابع مختلف تمرکز می‌کنم."],"education":["Education","زده کړې","تحصیلات"],"ms":["MS in Computer Science","د کمپیوټر ساینس ماسټري","ماستری علوم کمپیوتر"],"bs":["BS in Computer Science","د کمپیوټر ساینس لېسانس","لیسانس علوم کمپیوتر"],"medals":["Institute and Campus Gold Medals","د انسټیټیوټ او کیمپس د سرو زرو مډالونه","مدال‌های طلای انستیتوت و پردیس"],"papersTitle":["Selected publications","غوره خپرونې","گزیدهٔ آثار"],"authorName":["I publish under the name Fida Mohammad.","زما څېړنې د فدا محمد په نوم خپرې شوې دي.","آثارم با نام فدا محمد منتشر شده‌اند."],"languages":["Languages","ژبې","زبان‌ها"],"spoken":["Pashto (native), Dari, English and Urdu","پښتو (مورنۍ ژبه)، دري، انګلیسي او اردو","پشتو (زبان مادری)، دری، انگلیسی و اردو"],"light":["Switch to light mode","روښانه بڼه","حالت روشن"],"darkMode":["Switch to dark mode","تیاره بڼه","حالت تاریک"]};
-siteWords.credits=['Credits','سرچینې او مننه','منابع و سپاس‌گزاری'];
-function initialMode(){
- try{const saved=JSON.parse(localStorage.getItem('pashto-ai:dark'));if(typeof saved==='boolean')return saved}catch{}
- return window.matchMedia('(prefers-color-scheme: dark)').matches
-}
-document.documentElement.classList.toggle('night',initialMode());
-function themeLabel(language){
- const night=document.documentElement.classList.contains('night'),button=document.getElementById('theme');
- button.textContent=night?'☀':'☾';button.title=button.ariaLabel=siteWords[night?'light':'darkMode'][['en','ps','fa'].indexOf(language)];
- const founder=document.getElementById('founderLink');if(founder)founder.href='founder.html?lang='+language;
-}
+(() => {
+  const params = new URLSearchParams(location.search);
+  const html = document.documentElement;
+  const read = (k, fallback) => {try {return JSON.parse(localStorage.getItem('pashto-ai:'+k)) ?? fallback} catch {return fallback}};
+  const save = (k, v) => {try {localStorage.setItem('pashto-ai:'+k, JSON.stringify(v))} catch {}};
+  const preferred = params.get('lang') || read('lang','en');
+  const lang = ['ps','fa'].includes(preferred) ? preferred : 'en';
+  html.lang = lang;
+  html.dir = lang === 'en' ? 'ltr' : 'rtl';
+  html.classList.toggle('night', !!read('dark',matchMedia('(prefers-color-scheme:dark)').matches));
+  const routes = {catalog:'catalog',coverage:'catalog',lab:'research',research:'research',tools:'tools',bench:'tools','research-pilot':'tools','pashto-review':'tools','pashto-dictionary':'tools','pashto-spelling':'tools',about:'about',learn:'learn',contact:'contact',founder:'founder'};
+  const anchor = location.hash.slice(1);
+  let page = html.dataset.page;
+  if(page === 'index' && (Object.hasOwn(routes,anchor) || ['q','type','task','license','language','year','host','status'].some(k=>params.has(k)))) {
+    const route = Object.hasOwn(routes,anchor) ? routes[anchor] : 'catalog';
+    location.replace(route+'.html'+location.search+(route==='tools' && anchor!=='tools' || anchor==='coverage'?location.hash:''));
+  }
+  if(page === 'founder' && anchor === 'contact')location.replace('contact.html'+location.search);
+  document.addEventListener('DOMContentLoaded',()=>{
+    const $ = id => document.getElementById(id), idx=['en','ps','fa'].indexOf(lang);
+    const choose = (...items) => items[idx];
+    const local = a=> a.querySelector('[lang="'+lang+'"]')?.textContent || a.textContent;
+    document.title = (page==='index'?'AFAI':local($('nav').querySelector('[aria-current]'))+' · AFAI')+' | Afghanistan Artificial Intelligence';
+    for(const link of document.querySelectorAll('a[href*=".html"]')){
+      if(!/^[a-z]+\.html([?#]|$)/.test(link.getAttribute('href')))continue;
+      const u=new URL(link.href);
+      u.searchParams.set('lang',lang);
+      link.href=u.href;
+    }
+    $('lang').value=lang;
+    $('lang').ariaLabel=choose('Language','ژبه','زبان');
+    $('lang').onchange=()=>{
+      const u=new URL(location.href);
+      save('lang',$('lang').value);
+      u.searchParams.set('lang',$('lang').value);
+      try {const state={};for(const el of document.querySelectorAll('main textarea,main input[id]'))state[el.id]=el.type==='checkbox'?el.checked:el.value;
+        sessionStorage.setItem('afai.switch.'+page,JSON.stringify(state))}catch{}
+      location.assign(u);
+    };
+    try {
+      const key='afai.switch.'+page, draft=JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+      for(const [id,val] of Object.entries(draft||{})){
+        const el=$(id);if(!el)continue;
+        if(el.type==='checkbox')el.checked=val;else el.value=val;
+        el.dispatchEvent(new Event('input'));
+      }
+    }catch{}
+    function themeName(){
+      const dark=html.classList.contains('night');
+      $('theme').ariaLabel=$('theme').title=dark?choose('Light mode','روښانه بڼه','حالت روشن'):choose('Dark mode','تیاره بڼه','حالت تاریک');
+      $('tint').content=dark?'#0b1c1a':'#ffffff';
+    }
+    themeName();
+    $('theme').onclick=()=>{save('dark',html.classList.toggle('night'));themeName()};
+    const menu = $('menu');
+    menu.ariaLabel=choose('Menu','غورنۍ','فهرست');
+    const toggle = show => {menu.setAttribute('aria-expanded',String(show));$('nav').classList.toggle('open',show)};
+    menu.onclick=()=>toggle(menu.getAttribute('aria-expanded')!=='true');
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggle(false);menu.focus()}});
+    document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(false)});
+    document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)});
+    if($('find')){
+      const narrow=matchMedia('(max-width:830px)');
+      const hint=()=>{
+        $('query').ariaLabel=choose('Search datasets, models and papers','ډېټاسېټونه، موډلونه او مقالې ولټوئ','جستجوی داده‌ها، مدل‌ها و مقاله‌ها');
+        $('query').placeholder=narrow.matches?choose('Search the catalog','سرچینې ولټوئ','جستجوی منابع'):$('query').ariaLabel;
+      };
+      hint();narrow.addEventListener('change',hint);
+      $('find').elements.namedItem('lang').value=lang;
+    }
+    if(page==='tools'){
+      const links=[...document.querySelectorAll('.toolnav a')];
+      function displayTool(){
+        const target=links.find(a=>a.hash===location.hash)||links[0];
+        for(const link of links){
+          const active=link===target;
+          $(link.hash.slice(1)).hidden=!active;
+          if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+        }
+      }
+      displayTool();
+      window.addEventListener('hashchange',()=>{displayTool();$('tools').scrollIntoView({block:'start'})});
+      document.addEventListener('click',e=>{const a=e.target.closest('main a[href^="#"]');if(a&&links.some(x=>x.hash===a.hash)){e.preventDefault();if(location.hash!==a.hash){location.hash=a.hash;displayTool()}else $('tools').scrollIntoView({block:'start'})}});
+    }
+  });
+})();

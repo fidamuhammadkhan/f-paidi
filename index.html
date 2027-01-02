@@ -1,353 +1,60 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>F-PAIDI | Fida Pashto Artificial Intelligence and Digital Innovation Foundation</title><link rel="canonical" href="https://fidamuhammadkhan.github.io/f-paidi/">
-<meta name="description" content="Search and compare Pashto and Dari datasets, corpora, language models, NLP tools and research papers. Explore Afghan language technology and learn how to compare scripts.">
-<meta name="theme-color" content="#082730"><link rel="icon" href="symbol.svg?v=1"><script src="theme.js?v=fpaidi3"></script><link rel="stylesheet" href="style.css?v=2027-portal-v2">
-<script defer src="content.js?v=fpaidi1"></script><script defer src="app.js?v=fpaidi3"></script>
-<meta property="og:title" content="F-PAIDI · Afghan Language Research Library"><meta property="og:description" content="Explore Pashto and Dari datasets, corpora, AI models and publications."><meta property="og:image" content="https://fidamuhammadkhan.github.io/f-paidi/peaks.webp"><meta property="og:type" content="website"></head><body>
-<div id="top"><header class="wrap">
-<a class="brand" dir="ltr" href="#top"><img src="symbol.svg" width="39" height="39" alt="">F-PAIDI</a>
-<nav><a href="#catalog" data-i="catalog"></a><a href="#lab" data-i="lab"></a><a href="#tools" data-i="learn"></a><a href="#about" data-i="about"></a><a href="#contact" data-i="contact"></a><a id="founderLink" href="founder.html" data-i="founder">Founder</a></nav>
-<div class="flex" dir="ltr"><select id="lang" aria-label="Language / ژبه / زبان"><option value="en" lang="en">English</option><option value="ps" lang="ps">پښتو</option><option value="fa" lang="fa">دری</option></select><button id="theme">☼</button></div>
-</header>
-<div class="wrap hero portal-hero"><div class="portal-intro"><span class="kicker" data-i="intro"></span><h1><span class="local" lang="en">Artificial intelligence for Afghanistan’s languages</span><span class="local" lang="ps">د افغانستان د ژبو لپاره مصنوعي ځیرکتیا</span><span class="local" lang="fa">هوش مصنوعی برای زبان‌های افغانستان</span></h1><p class="portal-lead"><span class="local" lang="en">Discover Pashto and Dari research, open resources and practical language tools in one place.</span><span class="local" lang="ps">د پښتو او دري ژبو څېړنې، پرانیستې سرچینې او عملي ژبني وسایل په یوه ځای کې ومومئ.</span><span class="local" lang="fa">پژوهش‌های پشتو و دری، منابع باز و ابزارهای کاربردی زبان را در یک جا بیابید.</span></p><p class="tagline" data-i="hero"></p><form id="find" role="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" dir="auto" maxlength="100"><button data-i="search"></button></form><div class="quick flex"><span data-i="try"></span><button data-task="speech" data-i="speech"></button><button data-task="ocr" data-i="ocr"></button><button data-task="translation" data-i="translation"></button></div></div><aside class="portal-hub" aria-label="Research and tools"><h2><span class="local" lang="en">Research &amp; tools</span><span class="local" lang="ps">څېړنه او وسایل</span><span class="local" lang="fa">پژوهش و ابزارها</span></h2><div class="portal-links"><a class="portal-link" href="#catalog"><span class="portal-glyph" aria-hidden="true">▤</span><span class="portal-link-text"><strong><span class="local" lang="en">Language resource library</span><span class="local" lang="ps">د ژبو سرچینو کتابتون</span><span class="local" lang="fa">کتابخانهٔ منابع زبان</span></strong><small><span class="local" lang="en">Datasets, models, papers and corpora</span><span class="local" lang="ps">ډېټاسېټونه، موډلونه، مقالې او متني زېرمې</span><span class="local" lang="fa">مجموعه‌های داده، مدل‌ها، مقاله‌ها و پیکره‌ها</span></small></span><span class="portal-arrow" aria-hidden="true">↗</span></a><a class="portal-link" href="#research-pilot"><span class="portal-glyph" aria-hidden="true">≋</span><span class="portal-link-text"><strong><span class="local" lang="en">Corpus &amp; tokenizer lab</span><span class="local" lang="ps">متني زېرمه او ټوکنونه</span><span class="local" lang="fa">آزمایشگاه پیکره و توکن‌سازی</span></strong><small><span class="local" lang="en">Inspect corpus splits and token IDs</span><span class="local" lang="ps">د متني زېرمې برخې او د ټوکنونو شمېرې وګورئ</span><span class="local" lang="fa">بخش‌بندی پیکره و شناسه‌های توکن را بررسی کنید</span></small></span><span class="portal-arrow" aria-hidden="true">↗</span></a><a class="portal-link" href="https://huggingface.co/PashtoNLP-Lab" target="_blank" rel="noopener noreferrer"><span class="portal-glyph" aria-hidden="true">↗</span><span class="portal-link-text"><strong><span class="local" lang="en">Pashto AI Lab</span><span class="local" lang="ps">د پښتو مصنوعي ځیرکتیا لابراتوار</span><span class="local" lang="fa">آزمایشگاه هوش مصنوعی پشتو</span></strong><small><span class="local" lang="en">Models, datasets and interactive demos</span><span class="local" lang="ps">موډلونه، ډېټاسېټونه او عملي ازموینې</span><span class="local" lang="fa">مدل‌ها، مجموعه‌های داده و نمونه‌های تعاملی</span></small></span><span class="portal-arrow" aria-hidden="true">↗</span></a></div><div class="portal-platforms"><a href="https://github.com/PashtoNLP-Lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://huggingface.co/PashtoNLP-Lab" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a></div></aside></div></div>
-<noscript>Enable JavaScript to filter, compare, and switch languages. <a href="resources.csv">Download the catalog</a>.</noscript>
-<main><section class="wrap portal-tools" id="tools" aria-labelledby="portal-tools-title"><div class="tools-heading"><h2 id="portal-tools-title"><span class="local" lang="en">Language tools</span><span class="local" lang="ps">ژبني وسایل</span><span class="local" lang="fa">ابزارهای زبان</span></h2><a href="#lab" class="tools-more"><span data-i="lab"></span> <span aria-hidden="true">↗</span></a></div>
-<div class="tool-directory">
-<a href="#bench"><strong><span class="local" lang="en">Text analysis</span><span class="local" lang="ps">د متن شننه</span><span class="local" lang="fa">تحلیل متن</span></strong><small><span class="local" lang="en">Words and Unicode</span><span class="local" lang="ps">کلمې او یونیکوډ</span><span class="local" lang="fa">واژه‌ها و یونیکوډ</span></small><span aria-hidden="true">↗</span></a>
-<a href="#pashto-review"><strong><span class="local" lang="en">Passage review</span><span class="local" lang="ps">د متن کتنه</span><span class="local" lang="fa">بررسی متن</span></strong><small><span class="local" lang="en">Duplicates and spelling variants</span><span class="local" lang="ps">تکرار او بېلابېلې املاوې</span><span class="local" lang="fa">تکرار و تفاوت املا</span></small><span aria-hidden="true">↗</span></a>
-<a href="#pashto-dictionary"><strong><span class="local" lang="en">Pashto dictionary</span><span class="local" lang="ps">پښتو قاموس</span><span class="local" lang="fa">واژه‌نامهٔ پشتو</span></strong><small><span class="local" lang="en">Search Pashto, English and Dari</span><span class="local" lang="ps">پښتو، انګلیسي او دري ولټوئ</span><span class="local" lang="fa">جستجوی پشتو، انگلیسی و دری</span></small><span aria-hidden="true">↗</span></a>
-<a href="#pashto-spelling"><strong><span class="local" lang="en">Spelling checker</span><span class="local" lang="ps">د املا کتنه</span><span class="local" lang="fa">بررسی املا</span></strong><small><span class="local" lang="en">Review word suggestions</span><span class="local" lang="ps">د کلمو وړاندیزونه وارزوئ</span><span class="local" lang="fa">پیشنهادهای واژه را بررسی کنید</span></small><span aria-hidden="true">↗</span></a>
-</div></section><section class="wrap" id="catalog">
-<div class="catalog-heading"><h2 data-i="library"></h2><div class="summary" id="summary" role="status"></div></div><div id="kinds" class="flex"></div><div class="tabs"><button id="home" data-i="selection"></button><button id="extra" data-i="extra"></button><button id="saved" data-i="saved"></button></div>
-<div class="grid"><aside><input type="search" dir="auto" id="refine" maxlength="100"><details id="filterbox" open><summary data-i="filters"></summary><div class="between"><strong data-i="filters"></strong><button id="reset" data-i="reset"></button></div>
-<div id="filters"></div><p class="minor" data-i="notice"></p></details></aside>
-<div class="list"><div id="info" hidden><p data-i="live"></p><button class="lined" id="refresh" data-i="refresh"></button> <span role="status" id="response"></span></div>
-<div class="between line"><strong id="count" role="status"></strong><div class="flex"><select id="order"><option value="featured" data-i="featured"></option><option value="latest" data-i="latest"></option><option value="az" data-i="az"></option></select>
-<button id="download">↓ CSV</button><button id="json">↓ JSON</button></div></div>
-<div id="results"></div><button class="lined" data-i="more" id="more"></button></div></div>
-<div id="bar" hidden><span id="picked"></span> <button id="vs" data-i="compare"></button> <button id="clear">×</button></div>
-<dialog id="record" aria-labelledby="rtitle"><div class="between"><b data-i="details"></b><button id="dismiss">×</button></div><div id="facts"></div></dialog><dialog id="table" aria-labelledby="compare-title"><div class="between"><h3 id="compare-title" data-i="compare"></h3><button id="close">×</button></div><div id="matrix"></div></dialog>
-</section>
-<section id="lab"><div class="wrap"><h2 data-i="research"></h2><div class="themes"><article><b>01</b><h3 data-i="theme1"></h3><p data-i="q1"></p><button data-task="text" data-i="view"></button></article><article><b>02</b><h3 data-i="theme2"></h3><p data-i="q2"></p><button data-task="speech" data-i="view"></button></article><article><b>03</b><h3 data-i="theme3"></h3><p data-i="q3"></p><button data-task="translation" data-i="view"></button></article></div></div></section>
-<section class="wrap" id="research-pilot" aria-labelledby="rp-title">
-<style>
-#research-pilot{scroll-margin-top:105px;margin-block:3rem}
-#research-pilot .rp-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
-#research-pilot article{min-width:0;border:1px solid #8196a64a;border-radius:20px;padding:clamp(18px,3vw,32px)}
-#research-pilot .rp-corpus{background:linear-gradient(135deg,#103842,#125452);color:#fff}
-#research-pilot .rp-corpus *{color:inherit}
-#research-pilot .rp-big{font-size:clamp(36px,4vw,54px);font-weight:700;letter-spacing:-1px;line-height:1.2}
-#research-pilot .rp-band{display:flex;overflow:hidden;border-radius:10px;height:12px;margin:20px 0;gap:2px}
-#research-pilot .rp-row{display:flex;align-items:center;gap:9px;padding:7px 0}
-#research-pilot .rp-row b{margin-inline-start:auto}
-#research-pilot i{width:10px;height:10px;border-radius:50%}
-#research-pilot .rp-numbers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
-#research-pilot .rp-numbers div{background:#5d9d9e18;border-radius:10px;padding:10px}
-#research-pilot .rp-numbers b{display:block;font-size:1.4rem}
-#research-pilot textarea{width:100%;padding:12px;line-height:1.8;font-size:18px;box-sizing:border-box}
-#rp-ids{display:flex;flex-wrap:wrap;gap:4px;max-height:130px;overflow:auto;margin:10px 0}
-#rp-ids span{padding:4px 7px;border-radius:5px;background:#42999725;font:14px monospace}
-#rp-ids span:nth-child(even){background:#dca23929}
-#research-pilot small{display:block;line-height:1.7}
-@media(max-width:820px){#research-pilot .rp-grid{grid-template-columns:1fr}}
-</style>
-<span class="kicker">Pashto AI Lab</span>
-<h2 id="rp-title"></h2>
-<div class="rp-grid"><article class="rp-corpus">
-<div class="rp-big" dir="ltr">29,433</div><div id="rp-count"></div>
-<div class="rp-band" aria-hidden="true"><div style="flex:28080;background:#66dcc7"></div><div style="flex:1125;background:#ffd183"></div><div style="flex:228;background:#cbb6ff"></div></div>
-<div class="rp-row"><i style="background:#66dcc7"></i><span id="rp-train"></span><b>28,080</b></div>
-<div class="rp-row"><i style="background:#ffd183"></i><span id="rp-dev"></span><b>1,125</b></div>
-<div class="rp-row"><i style="background:#cbb6ff"></i><span id="rp-test"></span><b>228</b></div>
-<hr><p id="rp-held"></p><small id="rp-note"></small><p><a href="#pashto-dictionary" style="color:inherit">پښتو قاموس · Dictionary · واژه‌نامه ↗</a></p>
-</article><article>
-<h3 id="rp-heading"></h3><label id="rp-prompt" for="rp-input"></label>
-<textarea rows="2" maxlength="2000" id="rp-input" dir="auto" lang="ps">زه پښتو لیکم.</textarea>
-<div class="rp-numbers" aria-live="polite"><div><small id="rp-words"></small><b id="rp-w"></b></div><div><small id="rp-chars"></small><b id="rp-c"></b></div><div><small id="rp-bytes"></small><b id="rp-b"></b></div><div><small id="rp-tokens"></small><b id="rp-t"></b></div></div>
-<small id="rp-caption"></small><div id="rp-ids" dir="ltr" tabindex="0"></div>
-<small id="rp-privacy"></small>
-</article></div></section>
-<script>
-(()=>{
-const merges=[[32,216],[217,136],[216,167],[32,217],[217,135],[216,177],[217,134],[219,140],[217,138],[217,132],[256,175],[32,218],[256,167],[219,144],[216,170],[217,133],[258,262],[259,190],[216,175],[216,179],[267,169],[32,257],[218,169],[259,132],[268,257],[218,147],[256,179],[256,170],[273,260],[259,133],[216,174],[216,186],[216,168],[257,262],[275,270],[32,263],[259,135],[256,168],[258,261],[216,140],[259,134],[257,261],[217,129],[256,174],[218,171],[264,266],[267,134],[216,178],[258,265],[217,190],[257,265],[260,266],[283,261],[256,180],[298,287],[290,272],[310,272],[268,312],[216,180],[279,260],[257,258],[218,129],[277,261],[269,266],[261,260],[272,257],[219,141],[313,311],[256,178],[257,271],[276,264],[257,263],[267,133],[262,274],[265,258],[256,172],[256,177],[258,270],[218,154],[273,261],[277,258],[256,186],[271,262],[289,257],[291,269],[283,260],[280,266],[291,257],[46,266],[265,260],[216,172],[276,281],[292,271],[216,185],[218,150],[267,129],[282,263],[257,281],[263,262],[261,264],[265,257],[261,263],[336,278],[256,173],[32,219],[276,301],[269,274],[302,264],[262,300],[258,274],[282,257],[46,10],[257,290],[216,173],[258,275],[286,260],[256,185],[217,188],[282,320],[267,137],[217,130],[259,138],[258,271],[258,260],[258,288],[289,260],[258,263],[318,368],[268,271],[257,274],[358,338],[286,270],[259,188],[258,257],[278,281],[269,261],[216,181],[218,133],[272,274],[259,131],[299,305],[263,261],[287,260],[316,274],[177,219],[259,129],[263,257],[334,270],[328,371],[299,272],[302,301],[257,264],[337,261],[265,264],[267,171],[309,271],[218,134],[297,264],[306,257],[299,257],[260,277],[32,40],[219,176],[226,128],[296,325],[291,319],[263,303],[285,261],[276,269],[332,258],[281,322],[278,257],[271,264],[267,154],[263,258],[367,274],[279,327],[292,263],[259,130],[271,260],[294,260],[394,264],[268,275],[276,304],[270,260],[271,274],[274,269],[263,265],[284,266],[282,261],[293,265],[360,400],[325,270],[257,260],[383,260],[293,261],[277,257],[300,281],[278,264],[284,279],[295,266],[433,399],[302,269],[285,314],[260,280],[350,264],[285,286],[262,264],[263,321],[263,270],[331,353],[324,263],[396,265],[272,264],[262,257],[218,152],[359,278],[283,257],[268,364],[261,287],[268,265],[472,448],[278,260],[276,265],[292,329],[279,305],[271,272],[350,274],[218,175],[296,260],[263,317],[217,131],[411,304],[281,264],[296,297],[265,263],[216,183],[270,261],[218,137],[419,157],[292,398],[315,279],[265,269],[297,260],[308,393],[380,265],[271,257],[276,319],[369,441],[292,346],[262,322],[295,415],[263,274],[328,257],[261,333],[277,281]];
-function encodePilot(text){
- let ids=Array.from(new TextEncoder().encode(text));
- merges.forEach(([a,b],rank)=>{
- const next=[];
- for(let j=0;j<ids.length;j++){
- if(ids[j]===a&&ids[j+1]===b){next.push(rank+256);j++}
- else next.push(ids[j]);
- }
- ids=next;
- });
- return ids;
-}
-const strings={
-en:['Corpus & tokenizer lab','Whitespace words across 253 paragraphs','Training · Afghanistan','Validation · Silk Road','Test · Poetry','7,937 additional words await review and are excluded from the total.','Pilot snapshot of three Pashto Wikipedia articles. Only the training partition was used to learn the merge rules.','Byte BPE · 512 tokens','Type or paste up to 2,000 characters','Words','Unicode code points','UTF-8 bytes','BPE tokens','Token IDs in reading order','Text stays in this browser. Each token represents one or more bytes and may cover only part of a letter.'],
-ps:['د متني زېرمې او ټوکنونو ازموینه','په ۲۵۳ فقرو کې د تشو له مخې شمېرل شوې کلمې','روزنه · افغانستان','ارزونه · ورېښمو لار','ازموینه · شعر','۷٬۹۳۷ نورې کلمې د کتنې په تمه دي او په ټول شمېر کې نه دي شاملې.','د پښتو ويکيپېډيا درې لیکنې. د بایټونو د یوځای کولو اصول یوازې د روزنې له برخې زده شوي دي.','د بایټونو پر بنسټ ۵۱۲ ټوکنونه','تر ۲۰۰۰ تورو پورې متن ولیکئ','کلمې','یونیکوډ کوډ ټکي','د UTF-8 بایټونه','د BPE ټوکنونه','د ټوکنونو شمېرې په ترتیب سره','متن په همدې براوزر کې پاتې کېږي. یو ټوکن یو یا څو بایټونه لري او کېدای شي د یوه توري یوازې یوه برخه وي.'],
-fa:['آزمایشگاه پیکره و توکن‌ها','واژه‌های جداشده با فاصله در ۲۵۳ بند','آموزش · افغانستان','اعتبارسنجی · راه ابریشم','آزمون · شعر','۷٬۹۳۷ واژهٔ دیگر در انتظار بررسی است و در مجموع حساب نشده است.','سه مقاله از ویکی‌پدیای پشتو. قواعد ادغام بایت‌ها تنها از بخش آموزش آموخته شده‌اند.','توکن‌ساز بایتی با ۵۱۲ توکن','تا ۲۰۰۰ نویسه وارد کنید','واژه‌ها','نقاط کد یونیکد','بایت‌های UTF-8','توکن‌های BPE','شناسه‌های توکن به ترتیب خواندن','متن در همین مرورگر می‌ماند. هر توکن یک یا چند بایت دارد و می‌تواند تنها بخشی از یک حرف باشد.']};
-const el=k=>document.getElementById('rp-'+k);
-function translate(){
- const labels=strings[document.documentElement.lang]||strings.en;
- 'title count train dev test held note heading prompt words chars bytes tokens caption privacy'.split(' ').forEach((k,i)=>el(k).textContent=labels[i]);
-}
-function update(){
- const t=el('input').value,ids=encodePilot(t);
- el('w').textContent=(t.match(/\S+/gu)||[]).length;
- el('c').textContent=Array.from(t).length;
- el('b').textContent=new TextEncoder().encode(t).length;
- el('t').textContent=ids.length;
- const frag=document.createDocumentFragment();
- for(const n of ids){const tag=document.createElement('span');tag.textContent=n;frag.append(tag)}
- el('ids').replaceChildren(frag);
-}
-let timer;
-el('input').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(update,100)});
-new MutationObserver(translate).observe(document.documentElement,{attributeFilter:['lang'],attributes:true});
-translate();update();
-})();
-</script>
-<section class="wrap duo" id="bench"><div><span class="kicker" data-i="nlp"></span><h2 data-i="benchTitle"></h2><p data-i="benchText"></p><small data-i="private"></small></div><div class="pad"><textarea dir="auto" id="sample" rows="4" maxlength="50000" lang="ps">پښتو زموږ ژبه ده. پښتو زده کړو.</textarea><output id="metrics"></output><div id="freq"></div><button id="clean" class="lined" data-i="clean"></button></div></section><section class="wrap duo" id="pashto-review">
-<div><span class="kicker">Pashto AI Lab</span><h2 id="pr-title"></h2><p id="pr-note"></p><small id="pr-safe"></small></div>
-<div class="pad"><label for="pr-input" id="pr-label"></label>
-<textarea id="pr-input" lang="ps" dir="auto" maxlength="50000" rows="5">زموږ په کور کې کتابونه شته.
-زموږ په کور کې کتابونه شته.
-کتاب او كتاب دواړه ولولئ.</textarea>
-<div class="flex"><button class="lined" id="pr-use"></button><button class="lined" id="pr-file"></button></div>
-<output id="pr-summary" aria-live="polite"></output><div id="pr-results"></div>
-</div></section>
-<style>
-#pashto-review{scroll-margin-top:100px;min-width:0}#pashto-review .pad{min-width:0}
-#pr-input{width:100%;font-size:1.08rem;line-height:1.9;margin:.6rem 0}
-#pr-summary{display:block;margin:1rem 0;font-weight:600}
-#pr-results{max-height:20rem;overflow:auto;overflow-wrap:anywhere}
-#pr-results div{padding:.6rem 0;border-top:1px solid #83999155}
-#pr-results bdi{font-size:1.1rem}
-</style>
-<script>
-(()=>{
-const by=k=>document.getElementById('pr-'+k),box=by('input');
-const labels={
-en:['Pashto passage review','Enter one paragraph per line. Compare repeated passages, spelling variants and possible base forms. Suggestions are for review only.','Processing stays in this browser. The report includes matched words. Check it before sharing.','Pashto text','Use text above','Save JSON','Lines','Repeated','Variant groups','Word forms','Same as line','No matches in this sample','Line'],
-ps:['د پښتو متن کتنه','هره فقره په جلا کرښه کې ولیکئ. تکراري فقرې، بېلابېلې املاوې او د کلمو احتمالي بنسټیزې بڼې وګورئ. وړاندیزونه پخپله وارزوئ.','متن یوازې دلته پروسس کېږي. راپور موندل شوې کلمې لري. له شریکولو مخکې یې وګورئ.','پښتو متن','پورته متن راوړئ','راپور خوندي کړئ','کرښې','تکرار','د املا ډلې','د کلمو بڼې','ورته کرښه','ورته بڼې ونه موندل شوې','کرښه'],
-fa:['بررسی متن پشتو','هر بند را در یک سطر بنویسید. بندهای تکراری، تفاوت‌های املایی و شکل‌های احتمالی واژه‌ها را بررسی کنید. پیشنهادها نیاز به بازبینی دارند.','پردازش در مرورگر شما انجام می‌شود. گزارش واژه‌های یافت‌شده را دارد. آن را پیش از اشتراک بررسی کنید.','متن پشتو','استفاده از متن بالا','ذخیرهٔ گزارش','سطرها','تکراری','گروه‌های املایی','شکل‌های واژه','یکسان با سطر','موردی یافت نشد','سطر']};
-const forms=new Map(Object.entries({'کتابونه':'کتاب','کورونه':'کور','کلمې':'کلمه','ژبې':'ژبه','زده‌کوونکي':'زده‌کوونکی','ښارونه':'ښار','کلیو':'کلی','هلکان':'هلک','نجونې':'نجلۍ','غرونه':'غر','لاسونه':'لاس','نومونه':'نوم','ورځې':'ورځ','ښوونځي':'ښوونځی','لارې':'لار','ګلونه':'ګل'}));
-function analyse(t){
- const seen=new Map(),groups=new Map(),words=new Map(),duplicates=[];
- let lines=0;
- t.split(/\r\n?|\n/).forEach((raw,i)=>{
- const line=raw.normalize('NFC').trim().replace(/\s+/gu,' ');
- if(!line)return;
- lines++;
- if(seen.has(line))duplicates.push({line:i+1,first:seen.get(line)});else seen.set(line,i+1);
- for(const w of line.match(/[\p{L}\p{M}\u200c\u200d]+/gu)||[]){
- const key=w.replaceAll('ك','ک').replaceAll('ي','ی');
- if(!groups.has(key))groups.set(key,new Set());
- groups.get(key).add(w);
- words.set(w,(words.get(w)||0)+1);
- }
- });
- const variants=Array.from(groups.values()).filter(g=>g.size>1).map(g=>Array.from(g,w=>({word:w,count:words.get(w)})));
- const candidates=Array.from(words).filter(([w])=>forms.has(w)).map(([word,count])=>({word,count,possibleBase:forms.get(word)}));
- return {lines,duplicates,variants,candidates};
-}
-function render(){
- const l=labels[document.documentElement.lang]||labels.en;
- ['title','note','safe','label','use','file'].forEach((k,i)=>by(k).textContent=l[i]);
- const r=analyse(box.value),list=by('results');
- list.replaceChildren();
- by('summary').textContent=[r.lines,r.duplicates.length,r.variants.length,r.candidates.length].map((v,i)=>l[i+6]+' '+v).join(' · ');
- function row(label,txt){
- const d=document.createElement('div'),b=document.createElement('bdi');
- b.textContent=txt;d.append(label+'  ',b);list.append(d);
- }
- r.duplicates.slice(0,50).forEach(x=>row(l[12]+' '+x.line+' · '+l[10],String(x.first)));
- r.variants.slice(0,50).forEach(g=>row(l[8],g.map(x=>x.word+' × '+x.count).join(' / ')));
- r.candidates.forEach(x=>row(l[9],x.word+' × '+x.count+' ← '+x.possibleBase));
- if(!list.children.length)row(l[11],'');
- by('file').disabled=!r.lines;
-}
-by('use').onclick=()=>{box.value=document.getElementById('sample').value;render()};
-by('file').onclick=()=>{
- const link=document.createElement('a');
- link.href=URL.createObjectURL(new Blob([JSON.stringify(analyse(box.value),null,2)],{type:'application/json'}));
- link.download='pashto-review.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
-};
-box.addEventListener('input',render);
-new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-render();
-})();
-</script>
-<section class="wrap" id="pashto-dictionary" aria-labelledby="pd-title">
-<style>
-#pashto-dictionary{scroll-margin-top:105px;margin-block:3rem}
-#pashto-dictionary .pd-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}
-#pd-query{box-sizing:border-box;min-width:0;flex:1 1 220px;font-size:1.08rem;padding:12px 16px}
-#pd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-block:16px}
-#pd-list article{min-width:0;padding:20px;border:1px solid #829aa750;border-radius:16px;background:linear-gradient(145deg,#249b8f0e,transparent)}
-#pd-list h3{font-size:1.65rem;margin:0 0 8px;line-height:1.6}
-#pd-list p{margin:10px 0;line-height:1.8}
-#pd-list small{font-size:.91rem}
-#pd-list .pd-ex{border-top:1px solid #829aa750;padding-top:12px;font-size:1.08rem}
-#pd-list button{margin-block-start:10px}
-#pd-nav{display:flex;justify-content:center;gap:12px;align-items:center}
-#pd-nav button:disabled{opacity:.45}
-</style>
-<span class="kicker">Pashto AI Lab</span><h2 id="pd-title"></h2>
-<small id="pd-help"></small><p><a href="#pashto-spelling">د املا کتنه · Spelling checker · بررسی املا ↗</a></p>
-<div class="pd-bar"><input type="search" dir="auto" id="pd-query" maxlength="80" autocomplete="off" aria-labelledby="pd-title" placeholder="کتابونه · book · کتاب"><button type="button" class="lined" id="pd-clear"></button></div>
-<div role="status" id="pd-status"></div><div id="pd-list"></div>
-<div id="pd-nav"><button type="button" class="lined" id="pd-prev"></button><bdi id="pd-page"></bdi><button type="button" class="lined" id="pd-next"></button></div>
-</section>
-<section class="wrap duo" id="pashto-spelling" aria-labelledby="psp-title" style="scroll-margin-top:105px">
-<style>
-#pashto-spelling .pad{min-width:0}
-#psp-text{width:100%;box-sizing:border-box;font-size:1.15rem;line-height:1.9;padding:12px}
-#psp-findings{max-height:370px;overflow:auto;overflow-wrap:anywhere}
-#psp-findings article{padding:12px 0;border-top:1px solid #8196a64a}
-#psp-findings button{margin:4px;font-size:1rem}
-#psp-summary{display:block;margin:12px 0}
-#psp-preview{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0;max-height:200px;overflow:auto;font-size:1.12rem;line-height:1.8}
-#psp-preview mark{background:#ffe3a2;color:#312108;border-radius:4px;padding:2px}
-</style>
-<div><span class="kicker">Pashto AI Lab</span><h2 id="psp-title"></h2><p id="psp-help"></p><small id="psp-scope"></small><p><a href="#pashto-dictionary" id="psp-link"></a></p></div>
-<div class="pad"><textarea id="psp-text" dir="auto" lang="ps" rows="4" maxlength="4000" aria-labelledby="psp-title">زه کتتب لولم. زموږ په کور کې کتاوبنه شته.</textarea>
-<div class="flex"><button class="lined" id="psp-undo"></button><button class="lined" id="psp-reset"></button></div>
-<output id="psp-summary" aria-live="polite"></output><div id="psp-preview" lang="ps" dir="auto"></div><div id="psp-findings"></div></div>
-</section>
-<script>
-(()=>{
-const entries=[["کتاب", "book", "کتاب", "کتابونه", "زه هره ورځ کتاب لولم."], ["قلم", "pen", "قلم", "قلمونه", "زما قلم تور دی."], ["کلمه", "word", "واژه", "کلمې", "د دې کلمې مانا څه ده؟"], ["ژبه", "language", "زبان", "ژبې", "پښتو زما مورنۍ ژبه ده."], ["لیک", "letter", "نامه", "لیکونه", "ما خپل ملګري ته لیک ولیکه."], ["کیسه", "story", "داستان", "کیسې", "انا راته کیسه کوي."], ["پوښتنه", "question", "پرسش", "پوښتنې", "زه یوه پوښتنه لرم."], ["ځواب", "answer", "پاسخ", "ځوابونه", "ستا ځواب سم دی."], ["ښوونځی", "school", "مکتب", "ښوونځي", "زموږ ښوونځی نږدې دی."], ["پوهنتون", "university", "دانشگاه", "پوهنتونونه", "هغه په پوهنتون کې درس وايي."], ["ښوونکی", "teacher", "آموزگار", "ښوونکي", "ښوونکی درس تشریح کوي."], ["زده‌کوونکی", "student", "شاگرد", "زده‌کوونکي", "زده‌کوونکی کتاب لولي."], ["درس", "lesson", "درس", "درسونه", "نن مو نوی درس ولوست."], ["ټولګی", "class", "صنف", "ټولګي", "زموږ ټولګی لوی دی."], ["انځور", "picture", "تصویر", "انځورونه", "ماشوم د غره انځور جوړوي."], ["نوم", "name", "نام", "نومونه", "ستا نوم څه دی؟"], ["پلار", "father", "پدر", "پلرونه", "زما پلار ښوونکی دی."], ["مور", "mother", "مادر", "میندې", "مور مې په کور کې ده."], ["ورور", "brother", "برادر", "وروڼه", "زما ورور فوټبال کوي."], ["خور", "sister", "خواهر", "خویندې", "زما خور ډاکټره ده."], ["هلک", "boy", "پسر", "هلکان", "هلک په باغ کې لوبې کوي."], ["نجلۍ", "girl", "دختر", "نجونې", "نجلۍ پر تخته لیکل کوي."], ["ماشوم", "child", "کودک", "ماشومان", "ماشوم ویده دی."], ["ملګری", "friend", "دوست", "ملګري", "زما ملګری له کابله راغی."], ["لاس", "hand", "دست", "لاسونه", "خپل لاسونه په صابون ومینځئ."], ["سترګه", "eye", "چشم", "سترګې", "زما سترګه درد کوي."], ["غوږ", "ear", "گوش", "غوږونه", "هغه زما خبرې په غور اوري او غوږ نیسي."], ["پښه", "foot", "پا", "پښې", "زما پښه خوږېږي."], ["کور", "house", "خانه", "کورونه", "زموږ کور سپین دی."], ["کوټه", "room", "اتاق", "کوټې", "دا کوټه روښانه ده."], ["دروازه", "door", "دروازه", "دروازې", "دروازه خلاصه کړه."], ["کړکۍ", "window", "کلکین", "کړکۍ", "کړکۍ ته نږدې کېنه."], ["مېز", "table", "میز", "مېزونه", "کتاب پر مېز پروت دی."], ["څوکۍ", "chair", "چوکی", "څوکۍ", "دا څوکۍ تشه ده."], ["ښار", "city", "شهر", "ښارونه", "کابل لوی ښار دی."], ["کلی", "village", "قریه", "کلي", "زموږ کلی د غره په لمن کې دی."], ["لار", "path", "راه", "لارې", "دا لار بازار ته ځي."], ["پل", "bridge", "پل", "پلونه", "پر سیند نوی پل جوړ شوی دی."], ["موټر", "car", "موتر", "موټرونه", "موټر د کور مخې ته ولاړ دی."], ["بازار", "market", "بازار", "بازارونه", "زه بازار ته ځم."], ["غر", "mountain", "کوه", "غرونه", "د غره پر سر واوره ده."], ["سیند", "river", "دریا", "سیندونه", "سیند له کلي تېرېږي."], ["ونه", "tree", "درخت", "ونې", "په باغ کې یوه ونه ده."], ["ګل", "flower", "گل", "ګلونه", "دا ګل ښه بوی لري."], ["پاڼه", "leaf", "برگ", "پاڼې", "له ونې یوه پاڼه ولوېده."], ["باغ", "garden", "باغ", "باغونه", "زموږ په باغ کې د مڼو ونې دي."], ["مرغۍ", "bird", "پرنده", "مرغۍ", "مرغۍ په ونه کې ناسته ده."], ["کب", "fish", "ماهی", "کبان", "کب په اوبو کې لامبي."], ["اس", "horse", "اسب", "اسونه", "اس په پټي کې منډې وهي."], ["سپی", "dog", "سگ", "سپي", "سپي د کور ساتنه کوي."], ["ورځ", "day", "روز", "ورځې", "نن ښه ورځ ده."], ["شپه", "night", "شب", "شپې", "شپه ارامه وه."], ["کال", "year", "سال", "کلونه", "یو کال دولس میاشتې لري."], ["میاشت", "month", "ماه", "میاشتې", "دا د کال لومړۍ میاشت ده."], ["ساعت", "hour", "ساعت", "ساعتونه", "یو ساعت شپېته دقیقې لري."], ["دقیقه", "minute", "دقیقه", "دقیقې", "یوه دقیقه صبر وکړه."], ["مڼه", "apple", "سیب", "مڼې", "ما یوه مڼه وخوړه."], ["هګۍ", "egg", "تخم مرغ", "هګۍ", "هګۍ په لوښي کې ده."], ["پیاله", "cup", "پیاله", "پیالې", "یوه پیاله چای راکړه."], ["ډوډۍ", "bread", "نان", "ډوډۍ", "ډوډۍ تازه ده."]];
-const names={
-en:['Pashto dictionary','Pilot · Search a Pashto noun or plural, an English word or a Dari meaning. Each example shows one sense. Entries await independent review.','Clear','Previous','Next','Matches','Plural','No exact or partial match. Similar spellings','No match. Try a shorter word.','Try this word','Use example in tokenizer'],
-ps:['پښتو قاموس','ازمایښتي بڼه · پښتو نوم، جمع، انګلیسي کلمه یا دري مانا ولټوئ. هره بېلګه یوه مانا ښيي. خپلواکه کتنه لا پاتې ده.','پاکول','مخکینی','بل','پایلې','جمع','ورته املاوې','پایله ونه موندل شوه. لنډه کلمه وازمویئ.','دا کلمه وازمویئ','بېلګه په ټوکنونو ووېشئ'],
-fa:['واژه‌نامهٔ پشتو','نسخهٔ آزمایشی · اسم پشتو، شکل جمع، واژهٔ انگلیسی یا معنای دری را جستجو کنید. هر مثال یک معنا را نشان می‌دهد. بازبینی مستقل هنوز انجام نشده است.','پاک کردن','قبلی','بعدی','نتایج','جمع','املای مشابه','نتیجه‌ای پیدا نشد. واژهٔ کوتاه‌تری را امتحان کنید.','این واژه را امتحان کنید','آزمایش مثال در توکن‌ساز']};
-const fold=s=>s.normalize('NFC').trim().toLowerCase().replace(/[\u200c\u200d\s]+/gu,'');
-function distance(a,b){
- let row=Array.from({length:b.length+1},(_,j)=>j);
- for(let i=1;i<=a.length;i++){
- const next=[i];
- for(let j=1;j<=b.length;j++)next.push(Math.min(row[j]+1,next[j-1]+1,row[j-1]+Number(a[i-1]!==b[j-1])));
- row=next;
- }
- return row[b.length];
-}
-function search(value){
- const q=fold(value);
- const hits=entries.map(e=>({e,rank:Math.min(...e.slice(0,4).map(f=>{let v=fold(f);return v===q?0:v.startsWith(q)?1:v.includes(q)?2:3}))})).filter(x=>x.rank<3).sort((a,b)=>a.rank-b.rank);
- if(hits.length||q.length<3||q.length>20||!/^\p{Script=Arabic}+$/u.test(q))return {rows:hits.map(x=>x.e),guess:false};
- const rows=entries.filter(e=>[e[0],e[3]].some(v=>distance(q,fold(v))===1)).slice(0,6);
- return {rows,guess:rows.length>0};
-}
-const el=k=>document.getElementById('pd-'+k),input=el('query');
-let page=0;
-function draw(){
- const l=names[document.documentElement.lang]||names.en;
- ['title','help','clear','prev','next'].forEach((k,i)=>el(k).textContent=l[i]);
- const {rows,guess}=search(input.value),total=Math.ceil(rows.length/6);
- el('status').textContent=guess?l[7]:rows.length?l[5]+' · '+rows.length:l[8];
- el('prev').disabled=page===0;el('next').disabled=page+1>=total;
- el('page').textContent=total?(page+1)+' / '+total:'—';
- el('list').replaceChildren();
- for(const [word,en,fa,plural,example] of rows.slice(6*page,6*page+6)){
- const card=document.createElement('article');
- function part(tag,t,lang){
- const node=document.createElement(tag);node.textContent=t;
- if(lang){node.lang=lang;node.dir=lang==='en'?'ltr':'rtl'}
- card.append(node);return node;
- }
- part('h3',word,'ps');
- let meaning=part('p','');for(const [v,lang] of [[en,'en'],[fa,'fa']]){const b=document.createElement('bdi');b.lang=lang;b.textContent=v;if(meaning.childNodes.length)meaning.append(' · ');meaning.append(b)}
- part('small',l[6]+' · '+plural);
- part('p',example,'ps').className='pd-ex';
- const btn=part('button',guess?l[9]:l[10]);btn.className='lined';btn.type='button';
- btn.onclick=()=>{if(guess){input.value=word;reset();input.focus();return}
- const target=document.getElementById('rp-input');target.value=example;target.dispatchEvent(new Event('input'));target.focus({preventScroll:true});document.getElementById('research-pilot').scrollIntoView()};
- el('list').append(card);
- }
-}
-function reset(){page=0;draw()}
-input.addEventListener('input',reset);
-el('clear').onclick=()=>{input.value='';reset();input.focus()};
-for(const [k,d] of [['prev',-1],['next',1]])el(k).onclick=()=>{page+=d;draw();document.getElementById('pashto-dictionary').scrollIntoView()};
-new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-draw();
-const spellingUI={
- en:['Pashto spelling checker','Select a suggestion to replace one occurrence. You can undo each change.','Pilot · Checks 60 nouns and their plurals in this browser. A highlight is a possible match, not a confirmed error. Other words and grammar are not assessed.','Browse the dictionary','Undo','Restore sample','Suggestions for','Ignored or unlisted','Keep','Word','Listed forms','No close matches. Check unfamiliar words manually.'],
- ps:['د پښتو املا کتنه','د یوې کلمې د بدلولو لپاره وړاندیز وټاکئ. هر بدلون بېرته ګرځولی شئ.','دلته ۶۰ نومونه او د هغو جمعې کتل کېږي. نښه شوې کلمه ښايي سمه وي. نورې کلمې او ګرامر نه ارزول کېږي.','قاموس وګورئ','بېرته ګرځول','بېلګه راوړئ','وړاندیزونه','پرېښودل شوې یا ناپېژندلې','همداسې پرېږدئ','کلمه','په قاموس کې','ورته بڼې ونه موندل شوې. ناپېژندلې کلمې پخپله وګورئ.'],
- fa:['بررسی املای پشتو','با انتخاب پیشنهاد، فقط همان مورد تغییر می‌کند. هر تغییر را می‌توانید برگردانید.','نسخهٔ آزمایشی با ۶۰ اسم و شکل جمع آن‌ها. واژهٔ مشخص‌شده ممکن است درست باشد. واژه‌های دیگر و دستور زبان ارزیابی نمی‌شوند.','دیدن واژه‌نامه','برگرداندن','بازگردانی نمونه','دارای پیشنهاد','نادیده یا ناشناخته','حفظ واژه','واژه','در واژه‌نامه','شکل مشابهی یافت نشد. واژه‌های ناآشنا را خودتان بررسی کنید.']
-};
-const spellWords=[...new Set(entries.flatMap(e=>[e[0],e[3]]))];
-const known=new Set(spellWords.map(fold));
-function closeForm(a,b){
- if(Math.abs(a.length-b.length)>1)return false;
- let i=0;
- while(i<a.length&&a[i]===b[i])i++;
- if(a.length!==b.length)return a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1);
- return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
-}
-function spellScan(text,skip){
- const flags=[];let total=0,listed=0;
- for(const m of text.matchAll(/[\p{L}\p{M}\u200c\u200d]+/gu)){
- if(!/^\p{Script=Arabic}/u.test(m[0]))continue;
- total++;
- const k=fold(m[0]);
- if(known.has(k)){listed++;continue}
- if(['شته','نشته','زموږ','ستاسو','دوی','لري','کړی','هغه','همدا','خو','دلته','هلته','زما','تاسو','لپاره','کېږي','هغې','ده','یوه','سره','زده','وکړه','دغه','څنګه','ولې','ډېر','موږ'].includes(k)||skip.has(total)||k.length<3||k.length>16)continue;
- const options=spellWords.filter(w=>closeForm(k,fold(w)));
- if(options.length)flags.push({at:m.index,word:m[0],number:total,options});
- }
- return {flags,listed,other:total-listed-flags.length};
-}
-const spEl=k=>document.getElementById('psp-'+k),field=spEl('text'),sampleText=field.value,historyStack=[];
-let ignored=new Set();
-function remember(){historyStack.push([field.value,new Set(ignored)]);if(historyStack.length>100)historyStack.shift()}
-function spellPaint(){
- const l=spellingUI[document.documentElement.lang]||spellingUI.en;
- ['title','help','scope','link','undo','reset'].forEach((k,i)=>spEl(k).textContent=l[i]);
- spEl('undo').disabled=!historyStack.length;
- const text=field.value,{flags,listed,other}=spellScan(text,ignored),preview=spEl('preview'),findings=spEl('findings');
- preview.replaceChildren();findings.replaceChildren();
- spEl('summary').textContent=l[6]+' '+flags.length+' · '+l[10]+' '+listed+' · '+l[7]+' '+other;
- let pos=0;
- for(const f of flags){
- const end=f.at+f.word.length;
- const mark=document.createElement('mark');mark.textContent=f.word;
- preview.append(text.slice(pos,f.at),mark);pos=end;
- const row=document.createElement('article'),title=document.createElement('strong');
- title.textContent=l[9]+' '+f.number+' · '+f.word;row.append(title,document.createElement('br'));
- for(const word of [...f.options,null]){
- const btn=document.createElement('button');btn.type='button';btn.className='lined';btn.textContent=word||l[8];
- btn.onclick=()=>{if(field.value!==text)return;remember();if(word)field.value=text.slice(0,f.at)+word+text.slice(end);else ignored.add(f.number);spellPaint()};
- row.append(btn);
- }
- findings.append(row);
- }
- if(flags.length)preview.append(text.slice(pos));
- else if(text.trim())findings.textContent=l[11];
-}
-field.oninput=()=>{historyStack.length=0;ignored.clear();spellPaint()};
-spEl('undo').onclick=()=>{if(historyStack.length){[field.value,ignored]=historyStack.pop();spellPaint()}};
-spEl('reset').onclick=()=>{remember();field.value=sampleText;ignored.clear();spellPaint()};
-new MutationObserver(spellPaint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-spellPaint();
+<html lang="en" dir="ltr" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFAI | Afghanistan Artificial Intelligence</title>
+<meta name="description" content="Find and compare Pashto and Dari datasets, models and research. Explore Afghanistan Artificial Intelligence and try Pashto language tools.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="AFAI | Afghanistan Artificial Intelligence">
+<meta property="og:description" content="Find and compare Pashto and Dari datasets, models and research. Explore Afghanistan Artificial Intelligence and try Pashto language tools.">
+<meta property="og:url" content="https://fidamuhammadkhan.github.io/f-paidi/">
+<link rel="canonical" href="https://fidamuhammadkhan.github.io/f-paidi/">
+<meta id="tint" name="theme-color" content="#ffffff">
+<link rel="icon" href="symbol.svg?v=afai">
+<link rel="stylesheet" href="style.css?v=afai1">
+<script src="theme.js?v=afai1"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip"><span class="local" lang="en">Skip to content</span><span class="local" lang="ps">اصلي منځپانګې ته لاړ شئ</span><span class="local" lang="fa">به محتوای اصلی بروید</span></a>
+<header><div class="wrap head"><a class="brand" dir="ltr" href="index.html" aria-label="AFAI — Afghanistan Artificial Intelligence"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 138" role="img" aria-label="AFAI">
+<g fill="currentColor">
+<path fill="var(--logo)" d="M41 137Q60 91 99 79L111 105Q76 109 41 137ZM291 137Q310 91 349 79L361 105Q326 109 291 137Z"/>
+<path d="M0 137 65 10Q70 0 81 0Q95 0 100 11L157 137H126Q124 137 122 134L81 42 34 137ZM250 137 315 10Q320 0 331 0Q345 0 350 11L407 137H376Q374 137 372 134L331 42 284 137Z"/>
+<path d="M160 137 158 37C158 16 178 0 198 0H278L266 23Q262 31 253 31H209Q191 31 191 48L192 69Q197 60 209 60H261L249 83Q245 92 236 92H203Q194 92 194 100V137ZM411 137 410 24Q410 0 438 0H445V137Z"/>
+</g></svg>
+</a>
+<nav id="nav" aria-label="AFAI"><a href="index.html" aria-current="page"><span class="local" lang="en">Home</span><span class="local" lang="ps">کورپاڼه</span><span class="local" lang="fa">خانه</span></a>
+<a href="catalog.html"><span class="local" lang="en">Catalog</span><span class="local" lang="ps">سرچینې</span><span class="local" lang="fa">منابع</span></a>
+<a href="research.html"><span class="local" lang="en">Research</span><span class="local" lang="ps">څېړنه</span><span class="local" lang="fa">پژوهش</span></a>
+<a href="tools.html"><span class="local" lang="en">Tools</span><span class="local" lang="ps">وسایل</span><span class="local" lang="fa">ابزارها</span></a>
+<a href="learn.html"><span class="local" lang="en">Learn</span><span class="local" lang="ps">زده کړه</span><span class="local" lang="fa">آموزش</span></a>
+<a href="about.html"><span class="local" lang="en">About</span><span class="local" lang="ps">زموږ په اړه</span><span class="local" lang="fa">درباره</span></a>
+<a href="founder.html"><span class="local" lang="en">Founder</span><span class="local" lang="ps">بنسټګر</span><span class="local" lang="fa">بنیان‌گذار</span></a>
+<a href="contact.html"><span class="local" lang="en">Contact</span><span class="local" lang="ps">اړیکه</span><span class="local" lang="fa">تماس</span></a>
+</nav>
+<div class="controls"><label class="language"><svg aria-hidden="true" class="ico globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0Zm0 0h20M12 2c-5 4-5 16 0 20 5-4 5-16 0-20"/></svg><select id="lang" dir="ltr" aria-label="Language"><option value="en">English</option><option value="ps">پښتو</option><option value="fa">دری</option></select><svg aria-hidden="true" class="ico chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></label>
+<button id="theme" aria-label="Change theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5M18.5 18.5 20 20M4 20l1.5-1.5M18.5 5.5 20 4"/></svg></button>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true" class="ico menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></div></header>
+<main id="main">
 
-})();
-</script>
-<section id="learn" class="wrap duo"><div><h2 data-i="lesson"></h2><p data-i="tutorial"></p><small data-i="private"></small></div>
-<div class="pad"><label>A <input id="one" dir="auto" maxlength="40" value="کابل"></label><code id="a"></code>
-<label>B <input id="two" dir="auto" maxlength="40" value="كابل"></label><code id="b"></code>
-<label><input type="checkbox" id="norm"> <span data-i="norm"></span></label><output id="answer" role="status"></output></div></section>
-<section id="about" class="wrap" aria-labelledby="about-heading">
-<div class="story"><div><h2 id="about-heading" data-i="aboutTitle"></h2><p data-i="who"></p>
-<h3 data-i="ourMission"></h3><p data-i="mission"></p><h3 data-i="ourVision"></h3><p data-i="vision"></p></div>
-<address id="contact"><span class="kicker" data-i="contact"></span><h3 data-i="person"></h3><p data-i="interest"></p>
-<a href="tel:+93701300130"><small data-i="phone"></small><bdi dir="ltr">+93 701 300 130</bdi></a>
-<a href="mailto:fidamohammad@bakhtar.edu.af"><small data-i="academic"></small><bdi dir="ltr">fidamohammad@bakhtar.edu.af</bdi></a>
-<a href="mailto:fidamuhammad120@gmail.com"><small data-i="personal"></small><bdi dir="ltr">fidamuhammad120@gmail.com</bdi></a>
-</address></div></section>
-<section class="wrap" id="coverage"><div><h3 data-i="stats"></h3><div id="chart"></div><small data-i="version"></small></div></section>
-</main><footer class="wrap between"><div class="signature" dir="ltr"><strong>F-PAIDI</strong><span dir="auto" data-i="hero">Fida Pashto Artificial Intelligence and Digital Innovation Foundation</span><small>© 2026 Fida Mohammad Safi</small></div><div class="flex"><a href="resources.json">JSON</a><a href="resources.csv">CSV</a><a href="https://github.com/fidamuhammadkhan/f-paidi">GitHub ↗</a><a href="credits.txt" data-i="credits">Credits</a><a href="#top" data-i="back"></a></div></footer>
+<section class="hero"><div class="art" aria-hidden="true"></div><div class="wrap">
+<div class="intro"><div class="eyebrow" dir="ltr">Afghanistan Artificial Intelligence</div>
+<h1><span class="local" lang="en">AI for Afghanistan’s<br><em>languages.</em></span><span class="local" lang="ps">د افغانستان د ژبو لپاره<br><em>مصنوعي ځیرکتیا</em></span><span class="local" lang="fa">هوش مصنوعی برای<br><em>زبان‌های افغانستان</em></span></h1>
+<p><span class="local" lang="en">Search 1,251 resources for Pashto and Dari, explore research and try tools for working with Pashto text.</span><span class="local" lang="ps">د پښتو او دري ژبو ۱٬۲۵۱ سرچینې او څېړنې ولټوئ او د پښتو متن د شننې وسایل وازمویئ.</span><span class="local" lang="fa">در میان ۱٬۲۵۱ منبع پشتو و دری جستجو کنید، پژوهش‌ها را بخوانید و ابزارهای تحلیل متن پشتو را بیازمایید.</span></p>
+<form role="search" action="catalog.html" id="find"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0"/></svg><input name="q" type="search" maxlength="100" id="query" dir="auto" aria-label="Search" placeholder="Search datasets, models and papers"><input type="hidden" name="lang" value="en"><button><span class="local" lang="en">Search</span><span class="local" lang="ps">لټون</span><span class="local" lang="fa">جستجو</span></button></form>
+<div class="quick"><span><span class="local" lang="en">Explore</span><span class="local" lang="ps">وپلټئ</span><span class="local" lang="fa">کاوش</span></span><a href="catalog.html?task=speech"><span class="local" lang="en">Speech & ASR</span><span class="local" lang="ps">وینا او د وینا پېژندنه</span><span class="local" lang="fa">گفتار و بازشناسی آن</span></a><a href="catalog.html?task=translation"><span class="local" lang="en">Translation</span><span class="local" lang="ps">ژباړه</span><span class="local" lang="fa">ترجمه</span></a><a href="catalog.html?task=ocr"><span class="local" lang="en">OCR</span><span class="local" lang="ps">د تورو پېژندنه</span><span class="local" lang="fa">تشخیص حروف</span></a></div></div></div></section>
+<section class="wrap homeblock"><div class="between"><h2><span class="local" lang="en">Explore the catalog</span><span class="local" lang="ps">سرچینې ولټوئ</span><span class="local" lang="fa">کاوش در منابع</span></h2><a class="go" href="catalog.html"><span class="local" lang="en">View full catalog</span><span class="local" lang="ps">ټولې سرچینې وګورئ</span><span class="local" lang="fa">دیدن همهٔ منابع</span></a></div>
+<div class="shelves"><a class="shelf" href="catalog.html?type=dataset"><svg aria-hidden="true" class="ico dataset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6C3 1 21 1 21 6S3 11 3 6v12c0 5 18 5 18 0V6M3 12c0 5 18 5 18 0"/></svg><div><strong><span class="local" lang="en">Datasets</span><span class="local" lang="ps">ډېټاسېټونه</span><span class="local" lang="fa">مجموعه‌های داده</span></strong><small>561 <span class="local" lang="en">listings</span><span class="local" lang="ps">سرچینې</span><span class="local" lang="fa">منبع</span></small></div></a><a class="shelf" href="catalog.html?type=corpus"><svg aria-hidden="true" class="ico corpus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q6 2 2 5v15q4-3 10 0 6-3 10 0V5q-4-3-10 1v14"/></svg><div><strong><span class="local" lang="en">Corpora</span><span class="local" lang="ps">متني زېرمې</span><span class="local" lang="fa">پیکره‌ها</span></strong><small>244 <span class="local" lang="en">listings</span><span class="local" lang="ps">سرچینې</span><span class="local" lang="fa">منبع</span></small></div></a><a class="shelf" href="catalog.html?type=model"><svg aria-hidden="true" class="ico model" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M8 5l9 5"/></svg><div><strong><span class="local" lang="en">Models</span><span class="local" lang="ps">موډلونه</span><span class="local" lang="fa">مدل‌ها</span></strong><small>59 <span class="local" lang="en">listings</span><span class="local" lang="ps">سرچینې</span><span class="local" lang="fa">منبع</span></small></div></a><a class="shelf" href="catalog.html?type=paper"><svg aria-hidden="true" class="ico paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5ZM14 2v5h5M9 12h6m-6 4h5"/></svg><div><strong><span class="local" lang="en">Papers</span><span class="local" lang="ps">مقالې</span><span class="local" lang="fa">مقاله‌ها</span></strong><small>170 <span class="local" lang="en">listings</span><span class="local" lang="ps">سرچینې</span><span class="local" lang="fa">منبع</span></small></div></a></div></section>
+<section class="wrap highlights"><article><div class="eyebrow"><span class="local" lang="en">Research</span><span class="local" lang="ps">څېړنه</span><span class="local" lang="fa">پژوهش</span></div><h2><span class="local" lang="en">When does spelling change an AI answer?</span><span class="local" lang="ps">د املا بدلون کله د مصنوعي ځیرکتیا ځواب بدلوي؟</span><span class="local" lang="fa">چه وقت تغییر املا پاسخ هوش مصنوعی را تغییر می‌دهد؟</span></h2><p><span class="local" lang="en">Two spellings can mean the same thing to a reader. We explore how to test whether a model treats them the same way.</span><span class="local" lang="ps">یو لوستونکی ښايي د یوې کلمې له دوو املاوو یوه مانا واخلي. څنګه پوه شو چې موډل یې هم یو ډول پېژني؟</span><span class="local" lang="fa">دو املای یک واژه می‌تواند برای خواننده یک معنا داشته باشد. چگونه بسنجیم که مدل هم هر دو را یکسان می‌فهمد؟</span></p><a class="go" href="research.html"><span class="local" lang="en">Research questions</span><span class="local" lang="ps">څېړنیزې پوښتنې</span><span class="local" lang="fa">پرسش‌های پژوهشی</span></a></article>
+<article><div class="eyebrow"><span class="local" lang="en">Tools</span><span class="local" lang="ps">وسایل</span><span class="local" lang="fa">ابزارها</span></div><h2><span class="local" lang="en">Try a Pashto sentence</span><span class="local" lang="ps">یوه پښتو جمله وازمویئ</span><span class="local" lang="fa">یک جملهٔ پشتو را بیازمایید</span></h2><p><span class="local" lang="en">See how a tokenizer divides a sentence into smaller pieces. Edit the example to try your own words.</span><span class="local" lang="ps">وګورئ چې یوه جمله څنګه په کوچنیو برخو وېشل کېږي. د بېلګې پر ځای خپله جمله ولیکئ.</span><span class="local" lang="fa">ببینید که یک جمله چگونه به بخش‌های کوچک‌تر تقسیم می‌شود. مثال را با واژه‌های خود تغییر دهید.</span></p><a class="go" href="tools.html"><span class="local" lang="en">Open tokenizer</span><span class="local" lang="ps">ټوکن جوړوونکی پرانیزئ</span><span class="local" lang="fa">باز کردن توکن‌ساز</span></a></article></section>
+</main>
+<footer><div class="wrap"><div class="foot-main"><div><a class="brand" dir="ltr" href="index.html" aria-label="AFAI — Afghanistan Artificial Intelligence"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 138" role="img" aria-label="AFAI">
+<g fill="currentColor">
+<path fill="var(--logo)" d="M41 137Q60 91 99 79L111 105Q76 109 41 137ZM291 137Q310 91 349 79L361 105Q326 109 291 137Z"/>
+<path d="M0 137 65 10Q70 0 81 0Q95 0 100 11L157 137H126Q124 137 122 134L81 42 34 137ZM250 137 315 10Q320 0 331 0Q345 0 350 11L407 137H376Q374 137 372 134L331 42 284 137Z"/>
+<path d="M160 137 158 37C158 16 178 0 198 0H278L266 23Q262 31 253 31H209Q191 31 191 48L192 69Q197 60 209 60H261L249 83Q245 92 236 92H203Q194 92 194 100V137ZM411 137 410 24Q410 0 438 0H445V137Z"/>
+</g></svg>
+</a><strong dir="ltr">Afghanistan Artificial Intelligence</strong></div><div class="foot-links"><a href="catalog.html"><span class="local" lang="en">Catalog</span><span class="local" lang="ps">سرچینې</span><span class="local" lang="fa">منابع</span></a><a href="research.html"><span class="local" lang="en">Research</span><span class="local" lang="ps">څېړنه</span><span class="local" lang="fa">پژوهش</span></a><a href="tools.html"><span class="local" lang="en">Tools</span><span class="local" lang="ps">وسایل</span><span class="local" lang="fa">ابزارها</span></a><a href="learn.html"><span class="local" lang="en">Learn</span><span class="local" lang="ps">زده کړه</span><span class="local" lang="fa">آموزش</span></a><a href="about.html"><span class="local" lang="en">About</span><span class="local" lang="ps">زموږ په اړه</span><span class="local" lang="fa">درباره</span></a><a href="founder.html"><span class="local" lang="en">Founder</span><span class="local" lang="ps">بنسټګر</span><span class="local" lang="fa">بنیان‌گذار</span></a><a href="contact.html"><span class="local" lang="en">Contact</span><span class="local" lang="ps">اړیکه</span><span class="local" lang="fa">تماس</span></a></div></div>
+<div class="bottom"><small dir="ltr">© 2026–2027 AFAI</small><div class="flex"><a href="https://github.com/PashtoNLP-Lab">GitHub</a><a href="https://huggingface.co/PashtoNLP-Lab">Hugging Face</a><a href="credits.txt"><span class="local" lang="en">Credits</span><span class="local" lang="ps">سرچینې او مننه</span><span class="local" lang="fa">منابع و سپاس‌گزاری</span></a><a href="#top"><span class="local" lang="en">Back to top</span><span class="local" lang="ps">پورته لاړ شئ</span><span class="local" lang="fa">بازگشت به بالا</span></a></div></div></div></footer>
 </body></html>

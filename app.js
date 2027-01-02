@@ -1,9 +1,10 @@
+(()=>{
 'use strict';
-Object.assign(labels,siteWords);
+
 const $=id=>document.getElementById(id), repo='https://github.com/fidamuhammadkhan/f-paidi';
 const langs=['en','ps','fa'], params=new URLSearchParams(location.search);
 const compact=window.matchMedia('(max-width:830px)');
-let lang=langs.includes(params.get('lang'))?params.get('lang'):'en';
+const lang=document.documentElement.lang;
 const t=k=>Object.hasOwn(labels,k)?labels[k][langs.indexOf(lang)]:k;
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function save(k,v){try{localStorage.setItem('pashto-ai:'+k,JSON.stringify(v))}catch{}}
@@ -17,6 +18,7 @@ const fields=['language','type','task','license','status','host','year'], icons=
 const icon=k=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="'+(icons[k]||icons.paper)+'"/></svg>';
 let checked=false,extra=[],rows=[],mode='home',limit=7,loading=false,failed=false,chosen=[],book=read('saved',[]),filter={};
 if(!Array.isArray(book))book=[];
+params.set('lang',lang);
 const normalize=s=>s.normalize('NFC').toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/ك/g,'ک').replace(/ي/g,'ی');
 
 const types=['dataset','corpus','model','paper','article','tool','code','benchmark','journal'];
@@ -32,6 +34,7 @@ function searchText(r){
  return searchCache.get(r)
 }
 function updateLink(){
+ if($('query').value.trim())params.set('q',$('query').value.trim());else params.delete('q');
  for(const k of fields)if(filter[k])params.set(k,filter[k]);else params.delete(k);
  try{history.replaceState(null,'','?'+params+location.hash)}catch{}
 }
@@ -40,16 +43,14 @@ function searchHint(){
  $('query').title=t('hint');
 }
 function translate(){
- document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';$('lang').value=lang;
- document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=t(e.dataset.i));
- document.title='F-PAIDI • '+t('hero').replace('<br>',' ');
- searchHint();$('query').ariaLabel=t('search');$('theme').ariaLabel=t('theme');$('close').ariaLabel=$('clear').ariaLabel=t('close');$('order').ariaLabel=t('order');
- $('download').title=$('json').title=t('export');$('bar').title=t('pick');$('theme').textContent=document.documentElement.classList.contains('night')?'☼':'☾';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ searchHint();$('query').ariaLabel=t('search');$('close').ariaLabel=$('clear').ariaLabel=t('close');$('order').ariaLabel=t('order');
+ $('download').title=$('json').title=t('export');$('bar').title=t('pick');
  const groups=types.map(k=>[k,curated.filter(x=>x.type===k).length]);
  $('chart').innerHTML=groups.map(([k,n])=>'<div><span>'+t(k)+'</span><i style="width:'+100*n/Math.max(...groups.map(g=>g[1]))+'%"></i>'+n+'</div>').join('');
  $('kinds').ariaLabel=t('overview');
  $('kinds').innerHTML=groups.map(([k,n])=>'<button data-kind="'+k+'">'+t(k)+' <b>'+n+'</b></button>').join('');
- $('refine').placeholder=$('refine').ariaLabel=t('refine');$('dismiss').ariaLabel=t('close');$('sample').ariaLabel=t('benchTitle');analyze();themeLabel(lang);exercise();options();render();
+ $('dismiss').ariaLabel=t('close');options();render();
 }
 function pool(){return mode==='home'?curated:mode==='extra'?extra:[...curated,...extra].filter(x=>book.includes(x.url))}
 function options(){
@@ -61,7 +62,7 @@ function options(){
  }).join('');
  for(const k of fields)$(k).onchange=()=>{filter[k]=$(k).value;limit=7;render()};
 }
-function external(r,txt){return '<a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">'+esc(txt)+' ↗</a>'}
+function external(r,txt){return '<a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">'+esc(txt)+'</a>'}
 function card(r,i){
  const picked=chosen.some(d=>d.url===r.url), saved=book.includes(r.url);
  return '<article class="row"><span class="badge '+(Object.hasOwn(icons,r.type)?r.type:'')+'">'+icon(r.type)+'</span><div class="body"><div class="kind"><b>'+esc(t(r.type))+'</b> · <bdi>'+esc([r.creator,r.year].filter(Boolean).join(' · '))+'</bdi></div><h3 dir="auto">'+external(r,r.title)+'</h3>'+
@@ -69,7 +70,7 @@ function card(r,i){
  '<button aria-pressed="'+saved+'" aria-label="'+t(saved?'remove':'save')+' '+esc(r.title)+'" data-mark="'+i+'">'+icon('save')+'</button><label><input type="checkbox" data-pick="'+i+'" '+(picked?'checked':chosen.length===3?'disabled':'')+'> '+t('compare')+'</label></div></article>'
 }
 function render(){
- $('refine').value=$('query').value;
+
  $('summary').textContent=pool().length.toLocaleString(lang)+' '+t('listings')+'   ·   '+new Set(pool().map(r=>r.host)).size+' '+t('sites');
  const terms=normalize($('query').value.trim()).split(/\s+/);
  rows=pool().filter(r=>fields.every(k=>!filter[k]||filter[k]===r[k]||k==='language'&&r.language==='both')&&terms.every(term=>searchText(r).includes(term)));
@@ -142,40 +143,22 @@ $('vs').onclick=()=>{
 $('close').onclick=()=>$('table').close();$('clear').onclick=()=>{chosen=[];render()};
 $('reset').onclick=reset;$('more').onclick=()=>{limit+=12;render()};$('order').onchange=render;$('query').oninput=()=>{limit=7;render()};
 $('find').onsubmit=e=>{e.preventDefault();render();$('catalog').scrollIntoView()};
-document.querySelectorAll('[data-task]').forEach(el=>el.onclick=()=>{mode='home';limit=7;filter.task=el.dataset.task;options();render();$('catalog').scrollIntoView()});
-
-$('lang').onchange=()=>{lang=$('lang').value;params.set('lang',lang);try{history.replaceState(null,'','?'+params+location.hash)}catch{}translate()};
-$('theme').onclick=()=>{save('dark',document.documentElement.classList.toggle('night'));translate()};
 function exportRows(json){
  const cols=['title','creator','url',...fields,'origin','doi','keywords'],quote=s=>'"'+String(s||'').replace(/^\s*[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"';
  const output=json?JSON.stringify(rows,null,2):'\uFEFF'+[cols.join(','),...rows.map(r=>cols.map(k=>quote(r[k])).join(','))].join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([output],{type:json?'application/json':'text/csv;charset=utf-8'}));a.download='f-paidi.'+(json?'json':'csv');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([output],{type:json?'application/json':'text/csv;charset=utf-8'}));a.download='afai.'+(json?'json':'csv');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 $('download').onclick=()=>exportRows(false);$('json').onclick=()=>exportRows(true);
-function exercise(){
- const values=['one','two'].map((id,i)=>{let v=$(id).value;if($('norm').checked)v=v.replace(/ك/g,'ک').replace(/ي/g,'ی');$(i?'b':'a').textContent=[...v].map(c=>'U+'+c.codePointAt(0).toString(16).padStart(4,'0').toUpperCase()).join(' ');return v});
- $('answer').textContent=t(values[0]===values[1]?'same':'diff')
-}
-for(const id of ['one','two','norm'])$(id).oninput=exercise;
-
 const stored=read('liveBookmarks',[]);
 if(Array.isArray(stored))extra=stored.map(r=>liveRow(r,r?.group==='datasets'?'datasets':'models')).filter(r=>r&&book.includes(r.url));
 for(const k of fields)filter[k]=params.get(k)||'';
 
-$('refine').oninput=()=>{$('query').value=$('refine').value;$('query').oninput()};
+$('query').value=(params.get('q')||'').slice(0,100);
 $('dismiss').onclick=()=>$('record').close();
-function analyze(){
- const all=$('sample').value.normalize('NFC').match(/[\p{L}\p{M}\u200c]+/gu)||[],freq=new Map();
- for(const token of all)freq.set(token,(freq.get(token)||0)+1);
- $('metrics').textContent=all.length+' '+t('words')+'  ·  '+freq.size+' '+t('distinct');
- $('freq').innerHTML=[...freq].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,n])=>'<span dir="rtl">'+esc(k)+' × '+n+'</span>').join('');
-}
-$('sample').oninput=analyze;
-$('clean').onclick=()=>{$('sample').value=$('sample').value.normalize('NFC').replace(/ك/g,'ک').replace(/ي/g,'ی');analyze()};
 function cite(r){
  const [person,venue]=r.creator.split(' · '), authors=venue?person.split(', '):[];
  const x={title:r.title,author:authors.join(' and '),year:r.year,howpublished:venue||r.creator,url:r.url,doi:r.doi};
- const bib='@misc{f-paidi'+r.id.replace(/\W/g,'')+',\n'+Object.entries(x).filter(([,v])=>v).map(([k,v])=>'  '+k+' = {'+v.replace(/[\\{}]/g,'').replace(/[&%_#$]/g,'\\$&')+'}').join(',\n')+'\n}';
+ const bib='@misc{afai'+r.id.replace(/\W/g,'')+',\n'+Object.entries(x).filter(([,v])=>v).map(([k,v])=>'  '+k+' = {'+v.replace(/[\\{}]/g,'').replace(/[&%_#$]/g,'\\$&')+'}').join(',\n')+'\n}';
  const ris=['TY  - '+(r.type==='paper'?'JOUR':'GEN'),'TI  - '+r.title,...authors.map(a=>'AU  - '+a),venue?'T2  - '+venue:'',r.year?'PY  - '+r.year:'',r.doi?'DO  - '+r.doi:'','UR  - '+r.url,'ER  - '].filter(Boolean).join('\r\n');
  return {bib,ris}
 }
@@ -189,7 +172,7 @@ function showRecord(r){
  (r.notes?'<p>'+esc(r.notes[langs.indexOf(lang)])+'</p>':'')+'<small>'+t('notice')+'</small>'+
  (hf?'<p><button id="verifyMeta" class="lined">'+t('verify')+'</button></p><output id="metaOut"></output>':'')+
  '<hr><strong>'+t('details')+'</strong><p dir="auto">'+esc(r.creator+' ('+(r.year||'n.d.')+'). '+title+'. '+link)+'</p><small>'+t('draft')+'</small>'+
- Object.entries(citations).map(([key,value])=>'<details><summary>'+ (key==='bib'?'BibTeX':'RIS')+'</summary><pre dir="ltr">'+esc(value)+'</pre><a download="f-paidi.'+key+'" href="data:text/plain;charset=utf-8,'+encodeURIComponent(value)+'">↓ '+key.toUpperCase()+'</a></details>').join('')+
+ Object.entries(citations).map(([key,value])=>'<details><summary>'+ (key==='bib'?'BibTeX':'RIS')+'</summary><pre dir="ltr">'+esc(value)+'</pre><a download="afai.'+key+'" href="data:text/plain;charset=utf-8,'+encodeURIComponent(value)+'">'+key.toUpperCase()+'</a></details>').join('')+
  '<hr><b>'+t('related')+'</b>'+peers.map(x=>'<p dir="auto">'+external(x,x.title)+'</p>').join('')+
  external({url:repo+'/issues/new?title='+encodeURIComponent('Review '+r.title)+'&body='+encodeURIComponent(r.url)},t('report'));
  if(hf)$('verifyMeta').onclick=async()=>{
@@ -210,3 +193,4 @@ compact.addEventListener?.('change',()=>{
  searchHint();
 });
 translate();
+})();

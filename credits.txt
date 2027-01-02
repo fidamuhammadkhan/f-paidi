@@ -1,6 +1,6 @@
-F-PAIDI catalog credits
+AFAI catalog credits
 
-Selected catalog titles and links come from Musawer Hussain’s Pashto Language Resources project via Heela Labs. F-PAIDI combined these with additional publisher and repository listings, removed duplicate links and reorganized categories.
+Selected catalog titles and links come from Musawer Hussain’s Pashto Language Resources project via Heela Labs. AFAI combined these with additional publisher and repository listings, removed duplicate links and reorganized categories.
 
 https://musawer1214.github.io/pashto-language-resources/
 https://heelalabs.github.io/

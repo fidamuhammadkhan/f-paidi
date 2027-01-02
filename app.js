@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 
-const $=id=>document.getElementById(id), repo='https://github.com/fidamuhammadkhan/f-paidi';
+const $=id=>document.getElementById(id), repo='https://github.com/fidamuhammadkhan/afai';
 const langs=['en','ps','fa'], params=new URLSearchParams(location.search);
 const compact=window.matchMedia('(max-width:830px)');
 const lang=document.documentElement.lang;

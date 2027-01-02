@@ -26,6 +26,10 @@
       if(!/^[a-z]+\.html([?#]|$)/.test(link.getAttribute('href')))continue;
       const u=new URL(link.href);
       u.searchParams.set('lang',lang);
+      if(u.pathname.endsWith('/index.html')){
+        u.pathname=u.pathname.slice(0,-10);
+        if(lang==='en' && read('lang','en')==='en')u.searchParams.delete('lang');
+      }
       link.href=u.href;
     }
     $('lang').value=lang;
